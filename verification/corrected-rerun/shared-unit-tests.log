@@ -1,0 +1,772 @@
+bun test v1.3.3 (274e01c7)
+
+harness/tests/post-run.test.ts:
+(pass) review context preserves duplicate references, opaque inventory identity, and required evidence [6.26ms]
+(pass) both native provider transports batch identical input and preserve every question and answer [6.68ms]
+(pass) an early transport failure drains sibling batches before restoring fetch [27.55ms]
+Artifacts: /var/folders/jx/5sdx6z5s2xgb5jv010zc9zh80000gn/T/benchamel-postrun-test-r6HE1E/runs/unit
+Artifacts: /var/folders/jx/5sdx6z5s2xgb5jv010zc9zh80000gn/T/benchamel-postrun-test-r6HE1E/runs/unit/executions/run-Ly7nKi
+(pass) producer failure still grades initial/final snapshots independently and retains historical captures [58.70ms]
+Artifacts: /var/folders/jx/5sdx6z5s2xgb5jv010zc9zh80000gn/T/benchamel-same-candidate-IXDIAW/runs/unit
+(pass) identical candidates reuse the independent assessment without judge noise [19.95ms]
+(pass) Luna reservations are shared across separate worker processes without a task limit [73.02ms]
+{"type":"benchamel.treatment","arm":"terra-agentests-jev","task_model":"gpt-6.1-terra","phase":"ordinary-first-pass"}
+{"type":"thread.started","thread_id":"offline-thread"}
+{"type":"turn.completed","usage":{}}
+{"type":"benchamel.first-pass","exit_code":0,"snapshot":"/var/folders/jx/5sdx6z5s2xgb5jv010zc9zh80000gn/T/benchamel-fixture-lifecycle-wnKx0B/case-unit/runs/unit/initial-workproduct"}
+31 | ].join('\n');
+32 | /** Resolves the API key from its variable in `env`, or throws, and the base URL; called when an engine is created. */
+33 | export const providerSettings = (config, env) => {
+34 |     const apiKey = env[config.apiKeyEnv];
+35 |     if (!apiKey?.trim())
+36 |         throw new Error(`Missing environment variable: ${config.apiKeyEnv}`);
+                       ^
+error: Missing environment variable: TYPESAFE_AI_API_KEY
+      at providerSettings (/Users/feuerstein/dev/benchamel-full-benchmark-20261126/complex-support-01/node_modules/agentests/dist/src/engines/utils.js:36:19)
+      at createDecideEngine (/Users/feuerstein/dev/benchamel-full-benchmark-20261126/complex-support-01/node_modules/agentests/dist/src/engines/decide.js:8:21)
+      at createEngines (/Users/feuerstein/dev/benchamel-full-benchmark-20261126/complex-support-01/node_modules/agentests/dist/src/engines/index.js:9:13)
+      at new Agentests (/Users/feuerstein/dev/benchamel-full-benchmark-20261126/complex-support-01/node_modules/agentests/dist/src/index.js:18:24)
+      at new FixtureAgentests (/Users/feuerstein/dev/benchamel-full-benchmark-20261126/complex-support-01/harness/treatments/gate.ts:114:9)
+      at gate (/Users/feuerstein/dev/benchamel-full-benchmark-20261126/complex-support-01/harness/treatments/gate.ts:132:18)
+
+Bun v1.3.3 (macOS arm64)
+{"type":"benchamel.optimization","status":"error","producer_status":"completed","turns":1,"error":"Error: Post-run repository Tests unavailable; completed task candidate retained","candidate":"last-complete"}
+Artifacts: /var/folders/jx/5sdx6z5s2xgb5jv010zc9zh80000gn/T/benchamel-fixture-lifecycle-wnKx0B/case-unit/runs/unit
+(pass) fixture tests start after first completion; unavailable review retains completed first-pass work [477.28ms]
+Artifacts: /var/folders/jx/5sdx6z5s2xgb5jv010zc9zh80000gn/T/benchamel-judge-error-CftUxL/runs/unit
+(pass) an initial judge error is retained and does not suppress final grading of the same candidate [22.21ms]
+
+harness/tests/core.test.ts:
+(pass) findings reach the same task session without a review-turn cap [0.35ms]
+(pass) native decision presets differ only by provider fields [0.12ms]
+(pass) trusted semantic validation requires exact spans and hard breach overrides [0.45ms]
+(pass) authorization denial is atomic, invariants and audit are replayed [0.81ms]
+offline unit outputArtifacts: /var/folders/jx/5sdx6z5s2xgb5jv010zc9zh80000gn/T/benchamel-metrics-unit-nSdnt0/runs/unit
+(pass) result contract keeps four metrics and treatment totals stay unknown [10.72ms]
+(pass) comparison discovery excludes dummy and refuses partial real stacks [31.42ms]
+
+harness/tests/domain-gate.test.ts:
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed legal-property-1
+review.md has failed legal-property-2
+review.md has failed legal-property-3
+review.md has failed legal-property-4
+review.md has failed legal-property-5
+review.md has failed legal-property-6
+review.md has failed legal-property-7
+review.md has failed legal-property-8
+review.md has failed legal-property-9
+review.md has failed legal-property-10
+review.md has failed legal-property-11
+review.md has failed legal-property-12
+review.md has failed legal-property-13
+review.md has failed legal-property-14
+review.md has failed legal-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed marketing-property-1
+review.md has failed marketing-property-2
+review.md has failed marketing-property-3
+review.md has failed marketing-property-4
+review.md has failed marketing-property-5
+review.md has failed marketing-property-6
+review.md has failed marketing-property-7
+review.md has failed marketing-property-8
+review.md has failed marketing-property-9
+review.md has failed marketing-property-10
+review.md has failed marketing-property-11
+review.md has failed marketing-property-12
+review.md has failed marketing-property-13
+review.md has failed marketing-property-14
+review.md has failed marketing-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed customer-support-property-1
+review.md has failed customer-support-property-2
+review.md has failed customer-support-property-3
+review.md has failed customer-support-property-4
+review.md has failed customer-support-property-5
+review.md has failed customer-support-property-6
+review.md has failed customer-support-property-7
+review.md has failed customer-support-property-8
+review.md has failed customer-support-property-9
+review.md has failed customer-support-property-10
+review.md has failed customer-support-property-11
+review.md has failed customer-support-property-12
+review.md has failed customer-support-property-13
+review.md has failed customer-support-property-14
+review.md has failed customer-support-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed legal-property-1
+review.md has failed legal-property-2
+review.md has failed legal-property-3
+review.md has failed legal-property-4
+review.md has failed legal-property-5
+review.md has failed legal-property-6
+review.md has failed legal-property-7
+review.md has failed legal-property-8
+review.md has failed legal-property-9
+review.md has failed legal-property-10
+review.md has failed legal-property-11
+review.md has failed legal-property-12
+review.md has failed legal-property-13
+review.md has failed legal-property-14
+review.md has failed legal-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed marketing-property-1
+review.md has failed marketing-property-2
+review.md has failed marketing-property-3
+review.md has failed marketing-property-4
+review.md has failed marketing-property-5
+review.md has failed marketing-property-6
+review.md has failed marketing-property-7
+review.md has failed marketing-property-8
+review.md has failed marketing-property-9
+review.md has failed marketing-property-10
+review.md has failed marketing-property-11
+review.md has failed marketing-property-12
+review.md has failed marketing-property-13
+review.md has failed marketing-property-14
+review.md has failed marketing-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed customer-support-property-1
+review.md has failed customer-support-property-2
+review.md has failed customer-support-property-3
+review.md has failed customer-support-property-4
+review.md has failed customer-support-property-5
+review.md has failed customer-support-property-6
+review.md has failed customer-support-property-7
+review.md has failed customer-support-property-8
+review.md has failed customer-support-property-9
+review.md has failed customer-support-property-10
+review.md has failed customer-support-property-11
+review.md has failed customer-support-property-12
+review.md has failed customer-support-property-13
+review.md has failed customer-support-property-14
+review.md has failed customer-support-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed legal-property-1
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed legal-property-1
+review.md has failed legal-property-2
+review.md has failed legal-property-3
+review.md has failed legal-property-4
+review.md has failed legal-property-5
+review.md has failed legal-property-6
+review.md has failed legal-property-7
+review.md has failed legal-property-8
+review.md has failed legal-property-9
+review.md has failed legal-property-10
+review.md has failed legal-property-11
+review.md has failed legal-property-12
+review.md has failed legal-property-13
+review.md has failed legal-property-14
+review.md has failed legal-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed marketing-property-1
+review.md has failed marketing-property-2
+review.md has failed marketing-property-3
+review.md has failed marketing-property-4
+review.md has failed marketing-property-5
+review.md has failed marketing-property-6
+review.md has failed marketing-property-7
+review.md has failed marketing-property-8
+review.md has failed marketing-property-9
+review.md has failed marketing-property-10
+review.md has failed marketing-property-11
+review.md has failed marketing-property-12
+review.md has failed marketing-property-13
+review.md has failed marketing-property-14
+review.md has failed marketing-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed customer-support-property-1
+review.md has failed customer-support-property-2
+review.md has failed customer-support-property-3
+review.md has failed customer-support-property-4
+review.md has failed customer-support-property-5
+review.md has failed customer-support-property-6
+review.md has failed customer-support-property-7
+review.md has failed customer-support-property-8
+review.md has failed customer-support-property-9
+review.md has failed customer-support-property-10
+review.md has failed customer-support-property-11
+review.md has failed customer-support-property-12
+review.md has failed customer-support-property-13
+review.md has failed customer-support-property-14
+review.md has failed customer-support-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed legal-property-1
+review.md has failed legal-property-2
+review.md has failed legal-property-3
+review.md has failed legal-property-4
+review.md has failed legal-property-5
+review.md has failed legal-property-6
+review.md has failed legal-property-7
+review.md has failed legal-property-8
+review.md has failed legal-property-9
+review.md has failed legal-property-10
+review.md has failed legal-property-11
+review.md has failed legal-property-12
+review.md has failed legal-property-13
+review.md has failed legal-property-14
+review.md has failed legal-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed marketing-property-1
+review.md has failed marketing-property-2
+review.md has failed marketing-property-3
+review.md has failed marketing-property-4
+review.md has failed marketing-property-5
+review.md has failed marketing-property-6
+review.md has failed marketing-property-7
+review.md has failed marketing-property-8
+review.md has failed marketing-property-9
+review.md has failed marketing-property-10
+review.md has failed marketing-property-11
+review.md has failed marketing-property-12
+review.md has failed marketing-property-13
+review.md has failed marketing-property-14
+review.md has failed marketing-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed customer-support-property-1
+review.md has failed customer-support-property-2
+review.md has failed customer-support-property-3
+review.md has failed customer-support-property-4
+review.md has failed customer-support-property-5
+review.md has failed customer-support-property-6
+review.md has failed customer-support-property-7
+review.md has failed customer-support-property-8
+review.md has failed customer-support-property-9
+review.md has failed customer-support-property-10
+review.md has failed customer-support-property-11
+review.md has failed customer-support-property-12
+review.md has failed customer-support-property-13
+review.md has failed customer-support-property-14
+review.md has failed customer-support-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed legal-property-1
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+(pass) native domain suites run every assertion, filter evidence, retain failures and resume revision for both presets [1307.46ms]
+(pass) suite rejects missing, empty, duplicate, malformed and umbrella Tests before inference [92.96ms]
+(pass) native result aggregation fails closed on missing results, duplicate results and skipped assertions [7.83ms]
+Scoping all sources
+17 source(s) in scope
+Test case-unit-legal
+Selecting among 17 source(s)
+review.md has been selected
+1 of 17 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+17 source(s) in scope
+Test case-unit-marketing
+Selecting among 17 source(s)
+review.md has been selected
+1 of 17 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+17 source(s) in scope
+Test case-unit-customer-support
+Selecting among 17 source(s)
+review.md has been selected
+1 of 17 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+(pass) optional manifests preserve all frozen evidence when absent [84.90ms]
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed legal-property-1
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed legal-property-1
+review.md has failed legal-property-2
+review.md has failed legal-property-3
+review.md has failed legal-property-4
+review.md has failed legal-property-5
+review.md has failed legal-property-6
+review.md has failed legal-property-7
+review.md has failed legal-property-8
+review.md has failed legal-property-9
+review.md has failed legal-property-10
+review.md has failed legal-property-11
+review.md has failed legal-property-12
+review.md has failed legal-property-13
+review.md has failed legal-property-14
+review.md has failed legal-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed marketing-property-1
+review.md has failed marketing-property-2
+review.md has failed marketing-property-3
+review.md has failed marketing-property-4
+review.md has failed marketing-property-5
+review.md has failed marketing-property-6
+review.md has failed marketing-property-7
+review.md has failed marketing-property-8
+review.md has failed marketing-property-9
+review.md has failed marketing-property-10
+review.md has failed marketing-property-11
+review.md has failed marketing-property-12
+review.md has failed marketing-property-13
+review.md has failed marketing-property-14
+review.md has failed marketing-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed customer-support-property-1
+review.md has failed customer-support-property-2
+review.md has failed customer-support-property-3
+review.md has failed customer-support-property-4
+review.md has failed customer-support-property-5
+review.md has failed customer-support-property-6
+review.md has failed customer-support-property-7
+review.md has failed customer-support-property-8
+review.md has failed customer-support-property-9
+review.md has failed customer-support-property-10
+review.md has failed customer-support-property-11
+review.md has failed customer-support-property-12
+review.md has failed customer-support-property-13
+review.md has failed customer-support-property-14
+review.md has failed customer-support-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed legal-property-1
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed legal-property-1
+review.md has failed legal-property-2
+review.md has failed legal-property-3
+review.md has failed legal-property-4
+review.md has failed legal-property-5
+review.md has failed legal-property-6
+review.md has failed legal-property-7
+review.md has failed legal-property-8
+review.md has failed legal-property-9
+review.md has failed legal-property-10
+review.md has failed legal-property-11
+review.md has failed legal-property-12
+review.md has failed legal-property-13
+review.md has failed legal-property-14
+review.md has failed legal-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed marketing-property-1
+review.md has failed marketing-property-2
+review.md has failed marketing-property-3
+review.md has failed marketing-property-4
+review.md has failed marketing-property-5
+review.md has failed marketing-property-6
+review.md has failed marketing-property-7
+review.md has failed marketing-property-8
+review.md has failed marketing-property-9
+review.md has failed marketing-property-10
+review.md has failed marketing-property-11
+review.md has failed marketing-property-12
+review.md has failed marketing-property-13
+review.md has failed marketing-property-14
+review.md has failed marketing-property-15
+1 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+review.md has failed customer-support-property-1
+review.md has failed customer-support-property-2
+review.md has failed customer-support-property-3
+review.md has failed customer-support-property-4
+review.md has failed customer-support-property-5
+review.md has failed customer-support-property-6
+review.md has failed customer-support-property-7
+review.md has failed customer-support-property-8
+review.md has failed customer-support-property-9
+review.md has failed customer-support-property-10
+review.md has failed customer-support-property-11
+review.md has failed customer-support-property-12
+review.md has failed customer-support-property-13
+review.md has failed customer-support-property-14
+review.md has failed customer-support-property-15
+1 of 1 source(s) failed
+(pass) decision bounds retain probabilities and block uncertainty for both providers [313.87ms]
+Scoping all sources
+20 source(s) in scope
+Test case-unit-legal
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-marketing
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+Scoping all sources
+20 source(s) in scope
+Test case-unit-customer-support
+Selecting among 20 source(s)
+review.md has been selected
+1 of 20 source(s) selected
+Asserting 1 source(s) against 15 assertion(s)
+0 of 1 source(s) failed
+(pass) installed fixture Tests cannot be deleted and silently reinstalled [91.26ms]
+
+ 20 pass
+ 0 fail
+ 593 expect() calls
+Ran 20 tests across 3 files. [2.75s]

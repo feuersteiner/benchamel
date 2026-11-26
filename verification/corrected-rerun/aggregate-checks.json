@@ -1,0 +1,34 @@
+{
+  "totals": {
+    "invocations": 60,
+    "finished": 54,
+    "interrupted": 6,
+    "producerCompleted": 60,
+    "optimizationStatuses": {
+      "not-requested": 20,
+      "passed": 29,
+      "error": 6,
+      "interrupted": 5
+    },
+    "optimizationErrorKinds": {
+      "provider-credit-exhaustion": 6
+    },
+    "initialScored": 50,
+    "initialMean": 100,
+    "finalScored": 50,
+    "finalMean": 100,
+    "paired": 47,
+    "pairedMeanDelta": 0,
+    "improved": 0,
+    "unchanged": 47,
+    "regressed": 0,
+    "initialGradeErrors": 5,
+    "finalGradeErrors": 4,
+    "reviewRounds": 223,
+    "reviewAssertionExecutions": 15593
+  },
+  "sixInterruptedPreserved": true,
+  "all60FirstPassesCompleted": true,
+  "all54FinishedHaveResult": true,
+  "noInterruptedFinalGradesInvented": true
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "case": "complex-support-01",
+    "commit": "0b4571818057f5950b835e3cc01458a68a529286",
+    "steps": [
+      {
+        "name": "typecheck",
+        "exit": 0
+      },
+      {
+        "name": "offline",
+        "exit": 0
+      }
+    ]
+  },
+  {
+    "case": "complex-support-02",
+    "commit": "6f188791e21dbe9e9f2b817a0e0b374fcbb339d3",
+    "steps": [
+      {
+        "name": "typecheck",
+        "exit": 0
+      },
+      {
+        "name": "offline",
+        "exit": 0
+      }
+    ]
+  },
+  {
+    "case": "complex-support-03",
+    "commit": "966cc6f99ae84d97ab3c0e1defe4348de6da2cf7",
+    "steps": [
+      {
+        "name": "typecheck",
+        "exit": 0
+      },
+      {
+        "name": "offline",
+        "exit": 0
+      }
+    ]
+  },
+  {
+    "case": "complex-support-04",
+    "commit": "a5d0803aaad81a18d4cb92a2541ad2d58eac5674",
+    "steps": [
+      {
+        "name": "typecheck",
+        "exit": 0
+      },
+      {
+        "name": "offline",
+        "exit": 0
+      }
+    ]
+  },
+  {
+    "case": "complex-support-05",
+    "commit": "32601556777b06e127ae428a0d968bb94a369da9",
+    "steps": [
+      {
+        "name": "typecheck",
+        "exit": 0
+      },
+      {
+        "name": "offline",
+        "exit": 0
+      }
+    ]
+  },
+  {
+    "case": "complex-support-06",
+    "commit": "4f7745aeaa939d2195c9f92674798be56a5284e6",
+    "steps": [
+      {
+        "name": "typecheck",
+        "exit": 0
+      },
+      {
+        "name": "offline",
+        "exit": 0
+      }
+    ]
+  },
+  {
+    "case": "complex-support-07",
+    "commit": "ab2a349ed619987a776f70b693a45b63b26e840b",
+    "steps": [
+      {
+        "name": "typecheck",
+        "exit": 0
+      },
+      {
+        "name": "offline",
+        "exit": 0
+      }
+    ]
+  },
+  {
+    "case": "complex-support-08",
+    "commit": "f9cd62183586a5c8f0f2274ee28b2f7560f76039",
+    "steps": [
+      {
+        "name": "typecheck",
+        "exit": 0
+      },
+      {
+        "name": "offline",
+        "exit": 0
+      }
+    ]
+  },
+  {
+    "case": "complex-support-09",
+    "commit": "d9f0f516c7a2b995493c18326d7a4c96c9e78f46",
+    "steps": [
+      {
+        "name": "typecheck",
+        "exit": 0
+      },
+      {
+        "name": "offline",
+        "exit": 0
+      }
+    ]
+  },
+  {
+    "case": "complex-support-10",
+    "commit": "d0540956cb947bf934faf2e6da70e79f3f91716b",
+    "steps": [
+      {
+        "name": "typecheck",
+        "exit": 0
+      },
+      {
+        "name": "offline",
+        "exit": 0
+      }
+    ]
+  }
+]

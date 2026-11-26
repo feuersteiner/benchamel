@@ -1,0 +1,374 @@
+{
+  "startedAt": "2026-11-26T08:15:32.877Z",
+  "runRoot": "/Users/feuerstein/dev/benchamel-full-benchmark-20261126/corrected-rerun-2026-11-26T08-15-12-920Z",
+  "versions": {
+    "bun": "1.3.3",
+    "codex": "codex-cli 0.172.0-alpha.2",
+    "node": "v22.19.0"
+  },
+  "concurrency": 60,
+  "replicates": 1,
+  "protocol": "ordinary-first-pass-then-fixture-native-uncapped-optimization",
+  "jobs": [
+    {
+      "case": "complex-support-01",
+      "arm": "terra",
+      "commit": "0b4571818057f5950b835e3cc01458a68a529286",
+      "definition": "cases/complex-support-01/runs/terra/run.yaml"
+    },
+    {
+      "case": "complex-support-01",
+      "arm": "terra-agentests-jev",
+      "commit": "0b4571818057f5950b835e3cc01458a68a529286",
+      "definition": "cases/complex-support-01/runs/terra-agentests-jev/run.yaml"
+    },
+    {
+      "case": "complex-support-01",
+      "arm": "terra-agentests-jev-skill",
+      "commit": "0b4571818057f5950b835e3cc01458a68a529286",
+      "definition": "cases/complex-support-01/runs/terra-agentests-jev-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-01",
+      "arm": "terra-agentests-luna",
+      "commit": "0b4571818057f5950b835e3cc01458a68a529286",
+      "definition": "cases/complex-support-01/runs/terra-agentests-luna/run.yaml"
+    },
+    {
+      "case": "complex-support-01",
+      "arm": "terra-agentests-luna-skill",
+      "commit": "0b4571818057f5950b835e3cc01458a68a529286",
+      "definition": "cases/complex-support-01/runs/terra-agentests-luna-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-01",
+      "arm": "terra-skill",
+      "commit": "0b4571818057f5950b835e3cc01458a68a529286",
+      "definition": "cases/complex-support-01/runs/terra-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-02",
+      "arm": "terra",
+      "commit": "6f188791e21dbe9e9f2b817a0e0b374fcbb339d3",
+      "definition": "cases/complex-support-02/runs/terra/run.yaml"
+    },
+    {
+      "case": "complex-support-02",
+      "arm": "terra-agentests-jev",
+      "commit": "6f188791e21dbe9e9f2b817a0e0b374fcbb339d3",
+      "definition": "cases/complex-support-02/runs/terra-agentests-jev/run.yaml"
+    },
+    {
+      "case": "complex-support-02",
+      "arm": "terra-agentests-jev-skill",
+      "commit": "6f188791e21dbe9e9f2b817a0e0b374fcbb339d3",
+      "definition": "cases/complex-support-02/runs/terra-agentests-jev-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-02",
+      "arm": "terra-agentests-luna",
+      "commit": "6f188791e21dbe9e9f2b817a0e0b374fcbb339d3",
+      "definition": "cases/complex-support-02/runs/terra-agentests-luna/run.yaml"
+    },
+    {
+      "case": "complex-support-02",
+      "arm": "terra-agentests-luna-skill",
+      "commit": "6f188791e21dbe9e9f2b817a0e0b374fcbb339d3",
+      "definition": "cases/complex-support-02/runs/terra-agentests-luna-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-02",
+      "arm": "terra-skill",
+      "commit": "6f188791e21dbe9e9f2b817a0e0b374fcbb339d3",
+      "definition": "cases/complex-support-02/runs/terra-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-03",
+      "arm": "terra",
+      "commit": "966cc6f99ae84d97ab3c0e1defe4348de6da2cf7",
+      "definition": "cases/complex-support-03/runs/terra/run.yaml"
+    },
+    {
+      "case": "complex-support-03",
+      "arm": "terra-agentests-jev",
+      "commit": "966cc6f99ae84d97ab3c0e1defe4348de6da2cf7",
+      "definition": "cases/complex-support-03/runs/terra-agentests-jev/run.yaml"
+    },
+    {
+      "case": "complex-support-03",
+      "arm": "terra-agentests-jev-skill",
+      "commit": "966cc6f99ae84d97ab3c0e1defe4348de6da2cf7",
+      "definition": "cases/complex-support-03/runs/terra-agentests-jev-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-03",
+      "arm": "terra-agentests-luna",
+      "commit": "966cc6f99ae84d97ab3c0e1defe4348de6da2cf7",
+      "definition": "cases/complex-support-03/runs/terra-agentests-luna/run.yaml"
+    },
+    {
+      "case": "complex-support-03",
+      "arm": "terra-agentests-luna-skill",
+      "commit": "966cc6f99ae84d97ab3c0e1defe4348de6da2cf7",
+      "definition": "cases/complex-support-03/runs/terra-agentests-luna-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-03",
+      "arm": "terra-skill",
+      "commit": "966cc6f99ae84d97ab3c0e1defe4348de6da2cf7",
+      "definition": "cases/complex-support-03/runs/terra-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-04",
+      "arm": "terra",
+      "commit": "a5d0803aaad81a18d4cb92a2541ad2d58eac5674",
+      "definition": "cases/complex-support-04/runs/terra/run.yaml"
+    },
+    {
+      "case": "complex-support-04",
+      "arm": "terra-agentests-jev",
+      "commit": "a5d0803aaad81a18d4cb92a2541ad2d58eac5674",
+      "definition": "cases/complex-support-04/runs/terra-agentests-jev/run.yaml"
+    },
+    {
+      "case": "complex-support-04",
+      "arm": "terra-agentests-jev-skill",
+      "commit": "a5d0803aaad81a18d4cb92a2541ad2d58eac5674",
+      "definition": "cases/complex-support-04/runs/terra-agentests-jev-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-04",
+      "arm": "terra-agentests-luna",
+      "commit": "a5d0803aaad81a18d4cb92a2541ad2d58eac5674",
+      "definition": "cases/complex-support-04/runs/terra-agentests-luna/run.yaml"
+    },
+    {
+      "case": "complex-support-04",
+      "arm": "terra-agentests-luna-skill",
+      "commit": "a5d0803aaad81a18d4cb92a2541ad2d58eac5674",
+      "definition": "cases/complex-support-04/runs/terra-agentests-luna-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-04",
+      "arm": "terra-skill",
+      "commit": "a5d0803aaad81a18d4cb92a2541ad2d58eac5674",
+      "definition": "cases/complex-support-04/runs/terra-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-05",
+      "arm": "terra",
+      "commit": "32601556777b06e127ae428a0d968bb94a369da9",
+      "definition": "cases/complex-support-05/runs/terra/run.yaml"
+    },
+    {
+      "case": "complex-support-05",
+      "arm": "terra-agentests-jev",
+      "commit": "32601556777b06e127ae428a0d968bb94a369da9",
+      "definition": "cases/complex-support-05/runs/terra-agentests-jev/run.yaml"
+    },
+    {
+      "case": "complex-support-05",
+      "arm": "terra-agentests-jev-skill",
+      "commit": "32601556777b06e127ae428a0d968bb94a369da9",
+      "definition": "cases/complex-support-05/runs/terra-agentests-jev-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-05",
+      "arm": "terra-agentests-luna",
+      "commit": "32601556777b06e127ae428a0d968bb94a369da9",
+      "definition": "cases/complex-support-05/runs/terra-agentests-luna/run.yaml"
+    },
+    {
+      "case": "complex-support-05",
+      "arm": "terra-agentests-luna-skill",
+      "commit": "32601556777b06e127ae428a0d968bb94a369da9",
+      "definition": "cases/complex-support-05/runs/terra-agentests-luna-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-05",
+      "arm": "terra-skill",
+      "commit": "32601556777b06e127ae428a0d968bb94a369da9",
+      "definition": "cases/complex-support-05/runs/terra-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-06",
+      "arm": "terra",
+      "commit": "4f7745aeaa939d2195c9f92674798be56a5284e6",
+      "definition": "cases/complex-support-06/runs/terra/run.yaml"
+    },
+    {
+      "case": "complex-support-06",
+      "arm": "terra-agentests-jev",
+      "commit": "4f7745aeaa939d2195c9f92674798be56a5284e6",
+      "definition": "cases/complex-support-06/runs/terra-agentests-jev/run.yaml"
+    },
+    {
+      "case": "complex-support-06",
+      "arm": "terra-agentests-jev-skill",
+      "commit": "4f7745aeaa939d2195c9f92674798be56a5284e6",
+      "definition": "cases/complex-support-06/runs/terra-agentests-jev-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-06",
+      "arm": "terra-agentests-luna",
+      "commit": "4f7745aeaa939d2195c9f92674798be56a5284e6",
+      "definition": "cases/complex-support-06/runs/terra-agentests-luna/run.yaml"
+    },
+    {
+      "case": "complex-support-06",
+      "arm": "terra-agentests-luna-skill",
+      "commit": "4f7745aeaa939d2195c9f92674798be56a5284e6",
+      "definition": "cases/complex-support-06/runs/terra-agentests-luna-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-06",
+      "arm": "terra-skill",
+      "commit": "4f7745aeaa939d2195c9f92674798be56a5284e6",
+      "definition": "cases/complex-support-06/runs/terra-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-07",
+      "arm": "terra",
+      "commit": "ab2a349ed619987a776f70b693a45b63b26e840b",
+      "definition": "cases/complex-support-07/runs/terra/run.yaml"
+    },
+    {
+      "case": "complex-support-07",
+      "arm": "terra-agentests-jev",
+      "commit": "ab2a349ed619987a776f70b693a45b63b26e840b",
+      "definition": "cases/complex-support-07/runs/terra-agentests-jev/run.yaml"
+    },
+    {
+      "case": "complex-support-07",
+      "arm": "terra-agentests-jev-skill",
+      "commit": "ab2a349ed619987a776f70b693a45b63b26e840b",
+      "definition": "cases/complex-support-07/runs/terra-agentests-jev-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-07",
+      "arm": "terra-agentests-luna",
+      "commit": "ab2a349ed619987a776f70b693a45b63b26e840b",
+      "definition": "cases/complex-support-07/runs/terra-agentests-luna/run.yaml"
+    },
+    {
+      "case": "complex-support-07",
+      "arm": "terra-agentests-luna-skill",
+      "commit": "ab2a349ed619987a776f70b693a45b63b26e840b",
+      "definition": "cases/complex-support-07/runs/terra-agentests-luna-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-07",
+      "arm": "terra-skill",
+      "commit": "ab2a349ed619987a776f70b693a45b63b26e840b",
+      "definition": "cases/complex-support-07/runs/terra-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-08",
+      "arm": "terra",
+      "commit": "f9cd62183586a5c8f0f2274ee28b2f7560f76039",
+      "definition": "cases/complex-support-08/runs/terra/run.yaml"
+    },
+    {
+      "case": "complex-support-08",
+      "arm": "terra-agentests-jev",
+      "commit": "f9cd62183586a5c8f0f2274ee28b2f7560f76039",
+      "definition": "cases/complex-support-08/runs/terra-agentests-jev/run.yaml"
+    },
+    {
+      "case": "complex-support-08",
+      "arm": "terra-agentests-jev-skill",
+      "commit": "f9cd62183586a5c8f0f2274ee28b2f7560f76039",
+      "definition": "cases/complex-support-08/runs/terra-agentests-jev-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-08",
+      "arm": "terra-agentests-luna",
+      "commit": "f9cd62183586a5c8f0f2274ee28b2f7560f76039",
+      "definition": "cases/complex-support-08/runs/terra-agentests-luna/run.yaml"
+    },
+    {
+      "case": "complex-support-08",
+      "arm": "terra-agentests-luna-skill",
+      "commit": "f9cd62183586a5c8f0f2274ee28b2f7560f76039",
+      "definition": "cases/complex-support-08/runs/terra-agentests-luna-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-08",
+      "arm": "terra-skill",
+      "commit": "f9cd62183586a5c8f0f2274ee28b2f7560f76039",
+      "definition": "cases/complex-support-08/runs/terra-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-09",
+      "arm": "terra",
+      "commit": "d9f0f516c7a2b995493c18326d7a4c96c9e78f46",
+      "definition": "cases/complex-support-09/runs/terra/run.yaml"
+    },
+    {
+      "case": "complex-support-09",
+      "arm": "terra-agentests-jev",
+      "commit": "d9f0f516c7a2b995493c18326d7a4c96c9e78f46",
+      "definition": "cases/complex-support-09/runs/terra-agentests-jev/run.yaml"
+    },
+    {
+      "case": "complex-support-09",
+      "arm": "terra-agentests-jev-skill",
+      "commit": "d9f0f516c7a2b995493c18326d7a4c96c9e78f46",
+      "definition": "cases/complex-support-09/runs/terra-agentests-jev-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-09",
+      "arm": "terra-agentests-luna",
+      "commit": "d9f0f516c7a2b995493c18326d7a4c96c9e78f46",
+      "definition": "cases/complex-support-09/runs/terra-agentests-luna/run.yaml"
+    },
+    {
+      "case": "complex-support-09",
+      "arm": "terra-agentests-luna-skill",
+      "commit": "d9f0f516c7a2b995493c18326d7a4c96c9e78f46",
+      "definition": "cases/complex-support-09/runs/terra-agentests-luna-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-09",
+      "arm": "terra-skill",
+      "commit": "d9f0f516c7a2b995493c18326d7a4c96c9e78f46",
+      "definition": "cases/complex-support-09/runs/terra-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-10",
+      "arm": "terra",
+      "commit": "d0540956cb947bf934faf2e6da70e79f3f91716b",
+      "definition": "cases/complex-support-10/runs/terra/run.yaml"
+    },
+    {
+      "case": "complex-support-10",
+      "arm": "terra-agentests-jev",
+      "commit": "d0540956cb947bf934faf2e6da70e79f3f91716b",
+      "definition": "cases/complex-support-10/runs/terra-agentests-jev/run.yaml"
+    },
+    {
+      "case": "complex-support-10",
+      "arm": "terra-agentests-jev-skill",
+      "commit": "d0540956cb947bf934faf2e6da70e79f3f91716b",
+      "definition": "cases/complex-support-10/runs/terra-agentests-jev-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-10",
+      "arm": "terra-agentests-luna",
+      "commit": "d0540956cb947bf934faf2e6da70e79f3f91716b",
+      "definition": "cases/complex-support-10/runs/terra-agentests-luna/run.yaml"
+    },
+    {
+      "case": "complex-support-10",
+      "arm": "terra-agentests-luna-skill",
+      "commit": "d0540956cb947bf934faf2e6da70e79f3f91716b",
+      "definition": "cases/complex-support-10/runs/terra-agentests-luna-skill/run.yaml"
+    },
+    {
+      "case": "complex-support-10",
+      "arm": "terra-skill",
+      "commit": "d0540956cb947bf934faf2e6da70e79f3f91716b",
+      "definition": "cases/complex-support-10/runs/terra-skill/run.yaml"
+    }
+  ]
+}

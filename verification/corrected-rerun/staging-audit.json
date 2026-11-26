@@ -1,0 +1,90 @@
+[
+  {
+    "case": "complex-support-01",
+    "intendedFiles": 545,
+    "stagedChangedFiles": 545,
+    "missingIntendedFiles": 0,
+    "gitlinks": [],
+    "symlinks": 0
+  },
+  {
+    "case": "complex-support-02",
+    "intendedFiles": 626,
+    "stagedChangedFiles": 626,
+    "missingIntendedFiles": 0,
+    "gitlinks": [],
+    "symlinks": 0
+  },
+  {
+    "case": "complex-support-03",
+    "intendedFiles": 533,
+    "stagedChangedFiles": 533,
+    "missingIntendedFiles": 0,
+    "gitlinks": [],
+    "symlinks": 0
+  },
+  {
+    "case": "complex-support-04",
+    "intendedFiles": 533,
+    "stagedChangedFiles": 533,
+    "missingIntendedFiles": 0,
+    "gitlinks": [],
+    "symlinks": 0
+  },
+  {
+    "case": "complex-support-05",
+    "intendedFiles": 533,
+    "stagedChangedFiles": 533,
+    "missingIntendedFiles": 0,
+    "gitlinks": [],
+    "symlinks": 0
+  },
+  {
+    "case": "complex-support-06",
+    "intendedFiles": 533,
+    "stagedChangedFiles": 533,
+    "missingIntendedFiles": 0,
+    "gitlinks": [],
+    "symlinks": 0
+  },
+  {
+    "case": "complex-support-07",
+    "intendedFiles": 628,
+    "stagedChangedFiles": 628,
+    "missingIntendedFiles": 0,
+    "gitlinks": [],
+    "symlinks": 0
+  },
+  {
+    "case": "complex-support-08",
+    "intendedFiles": 626,
+    "stagedChangedFiles": 626,
+    "missingIntendedFiles": 0,
+    "gitlinks": [],
+    "symlinks": 0
+  },
+  {
+    "case": "complex-support-09",
+    "intendedFiles": 533,
+    "stagedChangedFiles": 533,
+    "missingIntendedFiles": 0,
+    "gitlinks": [],
+    "symlinks": 0
+  },
+  {
+    "case": "complex-support-10",
+    "intendedFiles": 533,
+    "stagedChangedFiles": 533,
+    "missingIntendedFiles": 0,
+    "gitlinks": [],
+    "symlinks": 0
+  },
+  {
+    "case": "summary",
+    "intendedFiles": 9,
+    "stagedChangedFiles": 9,
+    "missingIntendedFiles": 0,
+    "gitlinks": [],
+    "symlinks": 0
+  }
+]
