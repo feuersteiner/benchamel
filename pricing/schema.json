@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Model pricing",
+  "description": "Standard USD per million tokens. Cache writes use 30-minute retention.",
+  "$comment": "Rates checked 2026-11-25.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["model", "input", "cached", "write", "output", "longContext"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "model": { "type": "string", "minLength": 1 },
+    "source": { "type": "string", "format": "uri" },
+    "input": { "$ref": "#/definitions/rate" },
+    "cached": { "$ref": "#/definitions/rate" },
+    "write": { "$ref": "#/definitions/rate" },
+    "output": { "$ref": "#/definitions/rate" },
+    "longContext": {
+      "description": "Multipliers apply when input tokens exceed the threshold. Null means there is no long-context tier.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["threshold", "inputMultiplier", "outputMultiplier"],
+      "properties": {
+        "threshold": { "type": "integer", "minimum": 0 },
+        "inputMultiplier": {
+          "description": "Applies to uncached input, cached input, and cache writes.",
+          "type": "number",
+          "minimum": 0
+        },
+        "outputMultiplier": { "type": "number", "minimum": 0 }
+      }
+    }
+  },
+  "definitions": {
+    "rate": { "type": "number", "minimum": 0 }
+  }
+}

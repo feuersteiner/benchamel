@@ -1,0 +1,14 @@
+{
+  "$schema": "./schema.json",
+  "model": "gpt-6.1-sol",
+  "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+  "input": 2,
+  "cached": 0.1,
+  "write": 2.5,
+  "output": 10,
+  "longContext": {
+    "threshold": 272000,
+    "inputMultiplier": 2,
+    "outputMultiplier": 1.5
+  }
+}
