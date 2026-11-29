@@ -1,0 +1,14 @@
+{
+  "$schema": "./schema.json",
+  "model": "grok-4.7",
+  "source": "https://docs.x.ai/developers/pricing",
+  "input": 2,
+  "cached": 0.5,
+  "write": 2,
+  "output": 6,
+  "longContext": {
+    "threshold": 199999,
+    "inputMultiplier": 2,
+    "outputMultiplier": 2
+  }
+}

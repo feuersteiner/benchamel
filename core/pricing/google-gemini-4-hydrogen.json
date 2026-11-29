@@ -1,0 +1,10 @@
+{
+  "$schema": "./schema.json",
+  "model": "gemini-4-hydrogen",
+  "source": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen",
+  "input": 1.5,
+  "cached": 0.075,
+  "write": 1.5,
+  "output": 7.5,
+  "longContext": null
+}

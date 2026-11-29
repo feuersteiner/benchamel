@@ -1,0 +1,14 @@
+{
+  "$schema": "./schema.json",
+  "model": "grok-4.20-multi-agent-0309",
+  "source": "https://docs.x.ai/developers/pricing",
+  "input": 1.25,
+  "cached": 0.2,
+  "write": 1.25,
+  "output": 2.5,
+  "longContext": {
+    "threshold": 199999,
+    "inputMultiplier": 2,
+    "outputMultiplier": 2
+  }
+}

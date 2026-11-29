@@ -1,8 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Model pricing",
-  "description": "Standard USD per million tokens. Cache writes use 30-minute retention.",
-  "$comment": "Rates checked 2026-11-25.",
+  "description": "Standard API prices in USD per million text tokens.",
   "type": "object",
   "additionalProperties": false,
   "required": ["model", "input", "cached", "write", "output", "longContext"],
@@ -12,8 +11,12 @@
     "source": { "type": "string", "format": "uri" },
     "input": { "$ref": "#/definitions/rate" },
     "cached": { "$ref": "#/definitions/rate" },
-    "write": { "$ref": "#/definitions/rate" },
+    "write": {
+      "description": "Total price for newly cached input. Uses 30-minute writes for OpenAI, 5-minute writes for Anthropic, and the regular input rate for automatic caching.",
+      "allOf": [{ "$ref": "#/definitions/rate" }]
+    },
     "output": { "$ref": "#/definitions/rate" },
+    "validThrough": { "description": "Last date these rates apply, when a price change has been announced.", "type": "string", "format": "date" },
     "longContext": {
       "description": "Multipliers apply when input tokens exceed the threshold. Null means there is no long-context tier.",
       "type": ["object", "null"],
