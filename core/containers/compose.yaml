@@ -1,5 +1,6 @@
 # One run is one compose project. `up` starts the agent and the org APIs; the judge has its own profile.
 # Host paths: AGENT_DIR is agents/<agent-id>, EVAL_DIR evals/<eval-id>, RUN_DIR runs/<agent-id>/<eval-id>.
+# Inputs are read-only mounts or copied in. No container writes to the host: the CLI copies outputs out.
 
 x-keys: &keys
   ANTHROPIC_API_KEY:
@@ -14,6 +15,7 @@ services:
     scale: 0
 
   agent:
+    image: ${AGENT_IMAGE:-benchamel-agent}
     build:
       context: ${EVAL_DIR:?}/base
       dockerfile: ${AGENT_DIR:?}/Dockerfile
@@ -23,24 +25,25 @@ services:
     environment:
       <<: *keys
       ORG_URL: http://org:8080/api
-    volumes:
-      - ${EVAL_DIR:?}/task.md:/task.md:ro
+    configs:
+      - source: task
+        target: /task.md
     networks: [private, default]
     depends_on: [org]
 
   org:
     image: oven/bun:1.3.4
-    command: bun /app/index.ts
+    command: sh -c 'mkdir -p /output && exec bun /app/index.ts'
     environment:
       ORG_DIR: /org
       OUTPUT_DIR: /output
     volumes:
       - ./org:/app:ro
       - ${EVAL_DIR:?}/org:/org:ro
-      - ${RUN_DIR:?}/private/output:/output
     networks: [private]
 
   judge:
+    image: benchamel-judge
     profiles: [judge]
     build:
       context: ./judge
@@ -52,6 +55,11 @@ services:
     volumes:
       - ${RUN_DIR:?}/private:/private:ro
       - ${EVAL_DIR:?}/judge.md:/judge.md:ro
+
+# The task without its frontmatter, copied into the agent's container by compose.
+configs:
+  task:
+    content: ${TASK_TEXT:-}
 
 networks:
   private:

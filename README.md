@@ -90,7 +90,7 @@ RUN npx agentests init
 
 ## Run
 
-`core/containers/compose.yaml` describes every container Benchamel starts. The `run` command starts two of them on a private network: the agent, and the organisation's APIs. The agent's image is built from its Dockerfile, with the eval's `base/` as the repo, and the agent is given `task.md`. The `org/` folder and the run's output folder are mounted only into the organisation's container, so the agent reaches them through the APIs and no other way. Each run is its own project, so runs can go in parallel.
+`core/containers/compose.yaml` describes every container Benchamel starts. The `run` command starts two of them on a private network: the agent, and the organisation's APIs. The agent's image is built from its Dockerfile, with the eval's `base/` as the repo, and the agent is given `task.md` without its tags and rating. The `org/` folder is mounted only into the organisation's container, which keeps the POSTs inside it, so the agent reaches them through the APIs and no other way. No container writes to the host: when it is done, the CLI copies the outputs out and removes the containers. Each run is its own project, so runs can go in parallel.
 
 When the agent finishes, the `run` command zips the workdir out of its container. The zip, the output and the turns go into the run's `private/` folder, which is a Git submodule. Every run's `private/` points at the same private repository, on its own branch named `<agent-id>/<eval-id>`. The public repo holds only `result.json` and a pointer to that branch. Committing and pushing `private/` is not part of a run: the repo's owner does it once the run is done.
 
