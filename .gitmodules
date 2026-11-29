@@ -1,0 +1,4 @@
+[submodule "bench/runs/opencode-terra/discount-code/private"]
+	path = bench/runs/opencode-terra/discount-code/private
+	url = git@github.com:feuersteiner/benchamel-runs.git
+	branch = opencode-terra/discount-code
