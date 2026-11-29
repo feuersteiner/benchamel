@@ -52,7 +52,7 @@ The `benchamel` CLI lets anyone set up a bench of their own in a directory and t
 - **`benchamel validate`:** checks an agent or an eval before a run. For an eval: `task.md` has tags and a rating from 1 to 3, `judge.md` exists, `base/` exists, and every file in `org/` parses and has unique ids. For an agent: its Dockerfile starts from the base agent, sets `AGENT` and `MODEL`, and builds.
 - **`benchamel run`:** runs an agent on an eval. It is a single Docker Compose call.
 - **`benchamel judge`:** scores a run. It is also a single Docker Compose call.
-- **`benchamel report`:** pools every `result.json` under `runs/` and draws the graphs as PNG files, which the README embeds so its stats stay current.
+- **`benchamel report`:** pools every `result.json` under `runs/` into `report/results.json`, with each eval's tags and rating. The site draws the graphs from it and renders them as PNG files, which the README embeds so its stats stay current.
 
 ## Organisation
 

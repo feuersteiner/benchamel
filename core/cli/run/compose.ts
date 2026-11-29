@@ -1,7 +1,7 @@
 import { $ } from 'bun';
 import { absolute } from '../add.ts';
 
-const file = absolute(`${import.meta.dir}/../../containers/compose.yaml`);
+export const composeFile = absolute(`${import.meta.dir}/../../containers/compose.yaml`);
 
 // A fresh compose project name, so runs and judgings can go in parallel.
 export const projectName = (kind: string, agentId: string, evalId: string) =>
@@ -10,7 +10,7 @@ export const projectName = (kind: string, agentId: string, evalId: string) =>
 export const compose = (name: string, env: Record<string, string>) => {
 	const full = { ...process.env, ...env };
 	const run = (args: string[]) =>
-		$`docker compose -f ${file} -p ${name} --profile judge ${args}`.env(full);
+		$`docker compose -f ${composeFile} -p ${name} --profile judge ${args}`.env(full);
 	const id = async (service: string) => (await run(['ps', '-a', '-q', service]).text()).trim();
 	const down = () => run(['down', '-v', '--remove-orphans']).quiet().nothrow();
 	return { run, id, down };

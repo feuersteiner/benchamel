@@ -3,6 +3,7 @@ import { command } from 'clinguini';
 import { exists } from './add.ts';
 import { cleanly, compose, follow, projectName } from './run/compose.ts';
 import { runDirs } from './run/index.ts';
+import { checkJudgeEnv } from './run/preflight.ts';
 
 export const judge = command({
 	name: 'judge',
@@ -12,6 +13,7 @@ export const judge = command({
 		{ name: 'eval', description: 'The eval id' }
 	],
 	handler: async ({ params }) => {
+		await checkJudgeEnv();
 		const { env, agentId, evalId } = await runDirs(params.agent, params.eval);
 		const resultFile = `${env.RUN_DIR}/result.json`;
 		if (!(await exists(resultFile)) || !(await exists(`${env.RUN_DIR}/private`)))

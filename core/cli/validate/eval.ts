@@ -1,8 +1,8 @@
 import { exists } from '../add.ts';
 
-const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/;
+export const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/;
 
-const parseYaml = (text: string): Record<string, unknown> | null => {
+export const parseYaml = (text: string): Record<string, unknown> | null => {
 	try {
 		const data = Bun.YAML.parse(text);
 		return data && typeof data === 'object' ? (data as Record<string, unknown>) : null;

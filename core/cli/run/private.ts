@@ -5,9 +5,7 @@ import { exists } from '../add.ts';
 // records it as a submodule in the enclosing repo's .gitmodules. Nothing is fetched, committed
 // or pushed: the gitlink appears once the owner commits inside private/ and adds it.
 const create = async (bench: string, dir: string, branch: string) => {
-	const url = process.env.BENCHAMEL_PRIVATE_REPO;
-	if (!url)
-		throw new Error('Set BENCHAMEL_PRIVATE_REPO to the URL of the private runs repository.');
+	const url = process.env.BENCHAMEL_PRIVATE_REPO!;
 	await $`git init -q -b ${branch} ${dir}`;
 	await $`git -C ${dir} remote add origin ${url}`;
 	const top = await $`git -C ${bench} rev-parse --show-toplevel`.quiet().nothrow();

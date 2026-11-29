@@ -2,6 +2,7 @@ import { command } from 'clinguini';
 import { exists, target } from '../add.ts';
 import { collect } from './collect.ts';
 import { cleanly, compose, follow, projectName } from './compose.ts';
+import { checkRunEnv } from './preflight.ts';
 import { loadPricing, priceFor } from './pricing.ts';
 import { preparePrivate } from './private.ts';
 import { imageModel, summarise } from './result.ts';
@@ -33,6 +34,7 @@ export const run = command({
 	handler: async ({ params }) => {
 		const { bench, env, agentId, evalId } = await runDirs(params.agent, params.eval);
 		const dir = `${env.RUN_DIR}/private`;
+		await checkRunEnv(env.AGENT_DIR, dir);
 		const task = await Bun.file(`${env.EVAL_DIR}/task.md`).text();
 		const prices = await loadPricing();
 		await preparePrivate(bench, dir, `${agentId}/${evalId}`);

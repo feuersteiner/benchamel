@@ -7,6 +7,7 @@ x-keys: &keys
   OPENAI_API_KEY:
   GEMINI_API_KEY:
   XAI_API_KEY:
+  TYPESAFEAI_API_KEY:
 
 services:
   base:
@@ -51,7 +52,7 @@ services:
         benchamel: service:base
     environment:
       <<: *keys
-      MODEL: ${JUDGE_MODEL:-openai/gpt-6.1-terra}
+      MODEL: ${JUDGE_MODEL:-openai/gpt-6.1-sol}
     volumes:
       - ${RUN_DIR:?}/private:/private:ro
       - ${EVAL_DIR:?}/judge.md:/judge.md:ro

@@ -1,7 +1,5 @@
+import { envValue } from '../run/preflight.ts';
 import { build } from './build.ts';
-
-const setsEnv = (dockerfile: string, name: string) =>
-	new RegExp(`^ENV\\s+(\\S+=\\S*\\s+)*${name}[=\\s]\\s*\\S`, 'im').test(dockerfile);
 
 export const checkAgent = async (bench: string, id: string, evalId: string | undefined) => {
 	const file = Bun.file(`${bench}/agents/${id}/Dockerfile`);
@@ -15,7 +13,7 @@ export const checkAgent = async (bench: string, id: string, evalId: string | und
 	if (!/^FROM\s+benchamel(\s|$)/i.test(first ?? ''))
 		errors.push('The Dockerfile must start with FROM benchamel.');
 	for (const name of ['AGENT', 'MODEL'])
-		if (!setsEnv(dockerfile, name)) errors.push(`The Dockerfile must set ${name} with ENV.`);
+		if (!envValue(dockerfile, name)) errors.push(`The Dockerfile must set ${name} with ENV.`);
 	if (errors.length === 0) return build(bench, id, evalId);
 	console.error('Skipped the build until the checks below pass.');
 	return errors;
