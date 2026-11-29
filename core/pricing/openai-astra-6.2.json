@@ -1,14 +1,14 @@
 {
-  "$schema": "./schema.json",
-  "model": "gpt-6.2-astra",
-  "source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
-  "input": 8,
-  "cached": 0.4,
-  "write": 10,
-  "output": 40,
-  "longContext": {
-    "threshold": 272000,
-    "inputMultiplier": 2,
-    "outputMultiplier": 1.5
-  }
+	"$schema": "./schema.json",
+	"model": "gpt-6.2-astra",
+	"source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+	"input": 8,
+	"cached": 0.4,
+	"write": 10,
+	"output": 40,
+	"longContext": {
+		"threshold": 272000,
+		"inputMultiplier": 2,
+		"outputMultiplier": 1.5
+	}
 }

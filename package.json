@@ -1,10 +1,25 @@
 {
-  "name": "benchamel-workspace",
-  "private": true,
-  "workspaces": ["core", "bench", "site"],
-  "type": "module",
-  "licence": "MIT",
-  "devDependencies": {
-    "@types/bun": "latest"
-  }
+	"name": "benchamel-workspace",
+	"private": true,
+	"workspaces": [
+		"core",
+		"bench",
+		"site"
+	],
+	"type": "module",
+	"licence": "MIT",
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@types/bun": "latest",
+		"eslint": "^10.4.1",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-check-file": "^3.3.2",
+		"globals": "^17.6.0",
+		"prettier": "^3.8.3",
+		"typescript-eslint": "^8.60.1"
+	},
+	"scripts": {
+		"lint": "prettier --check --config prettier.config.js . && eslint --config eslint.config.js .",
+		"format": "prettier --write --config prettier.config.js ."
+	}
 }

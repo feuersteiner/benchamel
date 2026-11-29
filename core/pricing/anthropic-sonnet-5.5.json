@@ -1,10 +1,10 @@
 {
-  "$schema": "./schema.json",
-  "model": "claude-sonnet-5-5",
-  "source": "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
-  "input": 2,
-  "cached": 0.1,
-  "write": 2.5,
-  "output": 10,
-  "longContext": null
+	"$schema": "./schema.json",
+	"model": "claude-sonnet-5-5",
+	"source": "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+	"input": 2,
+	"cached": 0.1,
+	"write": 2.5,
+	"output": 10,
+	"longContext": null
 }

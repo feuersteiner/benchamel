@@ -1,11 +1,11 @@
 {
-  "$schema": "./schema.json",
-  "model": "gemini-4-argon",
-  "source": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
-  "input": 2,
-  "cached": 0.1,
-  "write": 2,
-  "output": 10,
-  "longContext": null,
-  "validThrough": "2026-11-30"
+	"$schema": "./schema.json",
+	"model": "gemini-4-argon",
+	"source": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+	"input": 2,
+	"cached": 0.1,
+	"write": 2,
+	"output": 10,
+	"longContext": null,
+	"validThrough": "2026-11-30"
 }

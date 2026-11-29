@@ -1,10 +1,10 @@
 {
-  "$schema": "./schema.json",
-  "model": "jev",
-  "source": "https://docs.typesafe.ai/models",
-  "input": 0.042,
-  "cached": 0.042,
-  "write": 0.042,
-  "output": 0,
-  "longContext": null
+	"$schema": "./schema.json",
+	"model": "jev",
+	"source": "https://docs.typesafe.ai/models",
+	"input": 0.042,
+	"cached": 0.042,
+	"write": 0.042,
+	"output": 0,
+	"longContext": null
 }

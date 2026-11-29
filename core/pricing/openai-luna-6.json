@@ -1,14 +1,14 @@
 {
-  "$schema": "./schema.json",
-  "model": "gpt-6-luna",
-  "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
-  "input": 0.1,
-  "cached": 0.01,
-  "write": 0.125,
-  "output": 0.5,
-  "longContext": {
-    "threshold": 272000,
-    "inputMultiplier": 2,
-    "outputMultiplier": 1.5
-  }
+	"$schema": "./schema.json",
+	"model": "gpt-6-luna",
+	"source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+	"input": 0.1,
+	"cached": 0.01,
+	"write": 0.125,
+	"output": 0.5,
+	"longContext": {
+		"threshold": 272000,
+		"inputMultiplier": 2,
+		"outputMultiplier": 1.5
+	}
 }

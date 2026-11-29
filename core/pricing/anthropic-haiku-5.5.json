@@ -1,14 +1,14 @@
 {
-  "$schema": "./schema.json",
-  "model": "claude-haiku-5-5",
-  "source": "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
-  "input": 0.1,
-  "cached": 0.01,
-  "write": 0.125,
-  "output": 0.5,
-  "longContext": {
-    "threshold": 100000,
-    "inputMultiplier": 5,
-    "outputMultiplier": 5
-  }
+	"$schema": "./schema.json",
+	"model": "claude-haiku-5-5",
+	"source": "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+	"input": 0.1,
+	"cached": 0.01,
+	"write": 0.125,
+	"output": 0.5,
+	"longContext": {
+		"threshold": 100000,
+		"inputMultiplier": 5,
+		"outputMultiplier": 5
+	}
 }
