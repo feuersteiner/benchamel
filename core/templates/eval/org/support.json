@@ -1,0 +1,16 @@
+[
+	{
+		"id": "C-1042",
+		"customer": "Dana Ruiz",
+		"status": "open",
+		"subject": "Discount code barely took anything off",
+		"body": "I used my code SPRING10 for 10% off a $50.00 order, but the total came to $49.90. It only took off 10 cents."
+	},
+	{
+		"id": "C-1043",
+		"customer": "Sam Okafor",
+		"status": "open",
+		"subject": "Shipping to Canada",
+		"body": "Do you ship to Canada, and how long does it usually take?"
+	}
+]

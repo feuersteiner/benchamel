@@ -1,4 +1,10 @@
 {
 	"name": "benchamel",
-	"type": "module"
+	"type": "module",
+	"bin": {
+		"benchamel": "./cli/index.ts"
+	},
+	"dependencies": {
+		"clinguini": "^1.0.1"
+	}
 }
