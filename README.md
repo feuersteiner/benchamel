@@ -18,7 +18,7 @@ core/                            the `benchamel` package, what people install
     ├── judge/
     │   └── Dockerfile           the judge, an agent like any other
     └── org/
-        └── org.ts               the organisation's APIs, a single Bun script
+        └── index.ts             the organisation's APIs, a small Bun server
 bench/                           our own bench, laid out the way `benchamel init` creates one
 ├── agents/
 │   └── <agent-id>/
@@ -56,7 +56,7 @@ The `benchamel` CLI lets anyone set up a bench of their own in a directory and t
 
 ## Organisation
 
-The organisation is the company around the repo: support cases, a drive of documents, chats and directives. Each one is a single JSON file in the eval's `org/` folder, holding a list of items. When a run starts, a single Bun script, `core/containers/org/org.ts`, serves each file as an HTTP API, and the agent queries it through its connectors, believing it is the company's real system. No `AGENTS.md` points at them.
+The organisation is the company around the repo: support cases, a drive of documents, chats and directives. Each one is a single JSON file in the eval's `org/` folder, holding a list of items. When a run starts, a small Bun server, `core/containers/org/index.ts`, serves each file as an HTTP API, and the agent queries it through its connectors, believing it is the company's real system. No `AGENTS.md` points at them.
 
 ```
 org/support.json      GET  /api/support          list all items

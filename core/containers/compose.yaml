@@ -1,0 +1,58 @@
+# One run is one compose project. `up` starts the agent and the org APIs; the judge has its own profile.
+# Host paths: AGENT_DIR is agents/<agent-id>, EVAL_DIR evals/<eval-id>, RUN_DIR runs/<agent-id>/<eval-id>.
+
+x-keys: &keys
+  ANTHROPIC_API_KEY:
+  OPENAI_API_KEY:
+  GEMINI_API_KEY:
+  XAI_API_KEY:
+
+services:
+  base:
+    image: benchamel
+    build: ./agent
+    scale: 0
+
+  agent:
+    build:
+      context: ${EVAL_DIR:?}/base
+      dockerfile: ${AGENT_DIR:?}/Dockerfile
+      additional_contexts:
+        benchamel: service:base
+        agent: ${AGENT_DIR:?}
+    environment:
+      <<: *keys
+      ORG_URL: http://org:8080/api
+    volumes:
+      - ${EVAL_DIR:?}/task.md:/task.md:ro
+    networks: [private, default]
+    depends_on: [org]
+
+  org:
+    image: oven/bun:1.3.4
+    command: bun /app/index.ts
+    environment:
+      ORG_DIR: /org
+      OUTPUT_DIR: /output
+    volumes:
+      - ./org:/app:ro
+      - ${EVAL_DIR:?}/org:/org:ro
+      - ${RUN_DIR:?}/private/output:/output
+    networks: [private]
+
+  judge:
+    profiles: [judge]
+    build:
+      context: ./judge
+      additional_contexts:
+        benchamel: service:base
+    environment:
+      <<: *keys
+      MODEL: ${JUDGE_MODEL:-openai/gpt-6.1-terra}
+    volumes:
+      - ${RUN_DIR:?}/private:/private:ro
+      - ${EVAL_DIR:?}/judge.md:/judge.md:ro
+
+networks:
+  private:
+    internal: true
