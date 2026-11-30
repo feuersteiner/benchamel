@@ -8,8 +8,8 @@
 
 ## How the judge gets the agent's output
 
-The agent and the judge never meet. No container writes to the host: inputs are read-only mounts or copied in, and the CLI copies outputs out of the stopped containers, then runs `docker compose down -v`. Images stay cached. The run's `private/` folder on the host is the handoff.
+The agent and the judge never meet. No container writes to the host: inputs are read-only mounts or copied in, and the CLI copies outputs out of the stopped containers, then runs `docker compose down -v`. Images stay cached. The run's folder on the host, `runs/private/<agent-id>/<eval-id>/<run-id>/`, is the handoff.
 
 1. `run` hands the agent `task.md` without its frontmatter, as a compose config copied into the container. The org container keeps every POST in its own `/output`.
-2. When the agent exits, `run` stops the org and copies `/workdir`, zipped as `workdir.zip`, `/turns.jsonl` and the org's `/output` into `private/`, then writes `result.json`.
-3. `judge` starts the judge alone. It mounts `private/` read-only and copies it into its own folder, then unzips the workdir. It scores against `judge.md` and writes `result.json` in its container. `judge` copies it out and merges the score into the run's `result.json`.
+2. When the agent exits, `run` stops the org and copies `/workdir`, zipped as `workdir.zip`, `/turns.jsonl` and the org's `/output` into the run's folder. If the agent exited without error, it writes `result.json` there and copies it to `runs/results/`.
+3. `judge` starts the judge alone on the latest run that has a `result.json`. It mounts the run's `workdir.zip`, `turns.jsonl` and `output/` read-only and copies them into its own folder, then unzips the workdir. It scores against `judge.md` and writes `result.json` in its container. `judge` copies it out and merges the score into the run's `result.json` and its copy in `runs/results/`.

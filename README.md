@@ -31,13 +31,16 @@ bench/                           our own bench, laid out the way `benchamel init
 │       ├── base/                the repo the agent works in
 │       └── org/                 the organisation, one JSON file per API
 └── runs/
-    └── <agent-id>/
-        └── <eval-id>/
-            ├── result.json      score, duration, cost and context tokens
-            └── private/         private Git subrepo, one branch per run
-                ├── workdir.zip  the repo as the agent left it, zipped
-                ├── output/      everything the agent POSTed
-                └── turns.jsonl  the conversation, one turn per line
+    ├── results/
+    │   └── <agent-id>-<eval-id>-<run-id>.json   a copy of each run's result.json, public
+    └── private/                 private Git submodule, one repo holding every run
+        └── <agent-id>/
+            └── <eval-id>/
+                └── <run-id>/    the minute the run started, such as 2026-11-30-14-32
+                    ├── result.json  score, duration, cost and context tokens
+                    ├── workdir.zip  the repo as the agent left it, zipped
+                    ├── output/      everything the agent POSTed
+                    └── turns.jsonl  the conversation, one turn per line
 site/                            the website, built with SvelteKit and bref-ui
 ```
 
@@ -51,8 +54,8 @@ The `benchamel` CLI lets anyone set up a bench of their own in a directory and t
 - **`benchamel add`:** creates a new agent or eval by copying its template into `agents/<agent-id>/` or `evals/<eval-id>/`.
 - **`benchamel validate`:** checks an agent or an eval before a run. For an eval: `task.md` has tags and a rating from 1 to 3, `judge.md` exists, `base/` exists, and every file in `org/` parses and has unique ids. For an agent: its Dockerfile starts from the base agent, sets `AGENT` and `MODEL`, and builds.
 - **`benchamel run`:** runs an agent on an eval. It is a single Docker Compose call.
-- **`benchamel judge`:** scores a run. It is also a single Docker Compose call.
-- **`benchamel report`:** pools every `result.json` under `runs/` into `report/results.json`, with each eval's tags and rating. The site draws the graphs from it and renders them as PNG files, which the README embeds so its stats stay current.
+- **`benchamel judge`:** scores the latest run of an agent on an eval. It is also a single Docker Compose call.
+- **`benchamel report`:** pools the latest result of each agent on each eval, from `runs/results/`, into `report/results.json`, with each eval's tags and rating. The site draws the graphs from it and renders them as PNG files, which the README embeds so its stats stay current.
 
 ## Organisation
 
@@ -92,11 +95,13 @@ RUN npx agentests init
 
 `core/containers/compose.yaml` describes every container Benchamel starts. The `run` command starts two of them on a private network: the agent, and the organisation's APIs. The agent's image is built from its Dockerfile, with the eval's `base/` as the repo, and the agent is given `task.md` without its tags and rating. The `org/` folder is mounted only into the organisation's container, which keeps the POSTs inside it, so the agent reaches them through the APIs and no other way. No container writes to the host: when it is done, the CLI copies the outputs out and removes the containers. Each run is its own project, so runs can go in parallel.
 
-When the agent finishes, the `run` command zips the workdir out of its container. The zip, the output and the turns go into the run's `private/` folder, which is a Git submodule. Every run's `private/` points at the same private repository, on its own branch named `<agent-id>/<eval-id>`. The public repo holds only `result.json` and a pointer to that branch. Committing and pushing `private/` is not part of a run: the repo's owner does it once the run is done.
+Each run gets its own folder, `runs/private/<agent-id>/<eval-id>/<run-id>/`, named after the minute it started, such as `2026-11-30-14-32`. When the agent finishes, the `run` command zips the workdir out of its container, and the zip, the output and the turns go into that folder. If the run finished without error, `result.json` goes there too and is copied to `runs/results/<agent-id>-<eval-id>-<run-id>.json`, which is what the public repo shows. A failed run keeps its outputs but gets no `result.json`. Nothing is ever deleted: the latest run of an agent on an eval is its newest folder with a `result.json`.
+
+`runs/private/` is a single Git submodule, pointing at one private repository that holds every run. Committing and pushing it is not part of a run: the repo's owner does it once the run is done.
 
 ## Judge
 
-The judge is an agent with its own Dockerfile, in `core/containers/judge/`. It shares no context with the agent it scores. It gets the run's `private/` folder as its repo and the eval's `judge.md` as its task, and writes a score from 0 to 10 to `result.json`. It scores the result, not the process: extra talk and extra POSTs lower the score.
+The judge is an agent with its own Dockerfile, in `core/containers/judge/`. It shares no context with the agent it scores. It gets the latest run's workdir, output and turns as its repo and the eval's `judge.md` as its task, and writes a score from 0 to 10 to the run's `result.json` and its copy in `runs/results/`. It scores the result, not the process: extra talk and extra POSTs lower the score.
 
 The judge is the third container in `compose.yaml`. A run does not start it. The `judge` command starts it alone once the run is over, so it cannot reach the organisation's APIs, and a run can be judged again later without running the agent again.
 

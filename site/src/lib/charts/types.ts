@@ -2,6 +2,7 @@
 export interface Result {
 	agent: string;
 	eval: string;
+	run: string;
 	durationMs: number;
 	costUsd: number;
 	contextTokens: number;

@@ -18,7 +18,13 @@ opencode)
 	done
 	opencode run --auto --model "$MODEL" --session "$session" "$(cat "$task")"
 	status=$?
-	opencode session export "$session" | jq -c '.messages[]' >/turns.jsonl
+	# opencode exits without draining a pipe its reader has not kept up with, which cut long
+	# exports short, so the export goes to a file first. A failed export leaves no /turns.jsonl.
+	if ! opencode session export "$session" >/tmp/session.json ||
+		! jq -c '.messages[]' /tmp/session.json >/turns.jsonl; then
+		echo "could not export session $session to /turns.jsonl" >&2
+		rm -f /turns.jsonl
+	fi
 	;;
 *)
 	echo "unsupported AGENT: $AGENT" >&2

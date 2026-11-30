@@ -1,8 +1,7 @@
 #!/bin/sh
-# Copies the run's private/ in as the repo, without its Git history, then runs the base agent
-# with judge.md as its task.
+# Copies the run's outputs in as the repo, then runs the base agent with judge.md as its task.
 set -e
-cp -R /private/. . && rm -rf .git
+cp -R /private/. .
 if [ -f workdir.zip ]; then unzip -q workdir.zip -d workdir && rm workdir.zip; fi
 
 cat - /judge.md >/tmp/task.md <<'EOF'

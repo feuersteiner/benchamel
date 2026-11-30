@@ -27,12 +27,12 @@ const table = (summaries: AgentSummary[]) => {
 
 export const report = command({
 	name: 'report',
-	description: 'Pool every result.json under runs/ into report/results.json',
+	description: 'Pool the latest run of each agent on each eval into report/results.json',
 	handler: async () => {
 		const bench = process.cwd();
 		const results = await collectResults(bench);
 		if (results.length === 0) {
-			console.log(`No results under ${bench}/runs/ yet, so nothing was written.`);
+			console.log(`No results under ${bench}/runs/results/ yet, so nothing was written.`);
 			return;
 		}
 		const path = `${bench}/report/results.json`;

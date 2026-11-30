@@ -1,6 +1,6 @@
 import { $ } from 'bun';
 
-// Copies a finished run out of its containers into private/: the workdir zipped, the turns,
+// Copies a finished run out of its containers into its folder: the workdir zipped, the turns,
 // and everything the org APIs saved, .latency.json included.
 export const collect = async (agent: string, org: string, dir: string) => {
 	const tmp = (await $`mktemp -d`.text()).trim();

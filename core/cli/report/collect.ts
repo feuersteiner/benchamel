@@ -6,6 +6,7 @@ import { FRONTMATTER, parseYaml } from '../validate/eval.ts';
 export interface Result {
 	agent: string;
 	eval: string;
+	run: string;
 	durationMs: number;
 	costUsd: number;
 	contextTokens: number;
@@ -34,22 +35,26 @@ const evalInfo = async (dir: string) => {
 	return { tags, rating };
 };
 
-// Every runs/<agent-id>/<eval-id>/result.json in the bench.
+// The latest run of each agent on each eval, from the result copies in runs/results/. The agent,
+// eval and run come from the JSON, since ids have hyphens and the file name cannot be split.
 export const collectResults = async (bench: string) => {
-	const results: Result[] = [];
-	const runs = `${bench}/runs`;
-	if (!(await exists(runs))) return results;
-	for await (const path of new Bun.Glob('*/*/result.json').scan({ cwd: runs })) {
-		const [agent, evalId] = path.split('/') as [string, string];
-		const data = await Bun.file(`${runs}/${path}`)
+	const latest = new Map<string, Result>();
+	const dir = `${bench}/runs/results`;
+	if (!(await exists(dir))) return [];
+	for await (const name of new Bun.Glob('*.json').scan({ cwd: dir })) {
+		const data = await Bun.file(`${dir}/${name}`)
 			.json()
 			.catch(() => null);
-		if (typeof data?.durationMs !== 'number' || typeof data.costUsd !== 'number')
-			throw new Error(`${runs}/${path} is not a result from \`benchamel run\`.`);
-		const { durationMs, costUsd, contextTokens, score } = data;
-		results.push({
+		const named = ['agent', 'eval', 'run'].every((key) => typeof data?.[key] === 'string');
+		if (!named || typeof data.durationMs !== 'number' || typeof data.costUsd !== 'number')
+			throw new Error(`${dir}/${name} is not a result from \`benchamel run\`.`);
+		const { agent, eval: evalId, run, durationMs, costUsd, contextTokens, score } = data;
+		const key = `${agent}\n${evalId}`;
+		if ((latest.get(key)?.run ?? '') > run) continue;
+		latest.set(key, {
 			agent,
 			eval: evalId,
+			run,
 			score: typeof score === 'number' ? score : undefined,
 			costUsd,
 			durationMs,
@@ -57,7 +62,9 @@ export const collectResults = async (bench: string) => {
 			...(await evalInfo(`${bench}/evals/${evalId}`))
 		});
 	}
-	return results.sort((a, b) => a.agent.localeCompare(b.agent) || a.eval.localeCompare(b.eval));
+	return [...latest.values()].sort(
+		(a, b) => a.agent.localeCompare(b.agent) || a.eval.localeCompare(b.eval)
+	);
 };
 
 const mean = (values: number[]) =>

@@ -44,6 +44,8 @@ export const summarise = async (container: string, dir: string, prices: Map<stri
 	const calls = (await readTurns(`${dir}/turns.jsonl`)).filter(
 		(turn) => turn.type === 'assistant' && turn.tokens
 	);
+	if (calls.length === 0)
+		throw new Error(`${dir}/turns.jsonl records no model calls, so cost and context are unknown.`);
 	let cost = 0;
 	let contextTokens = 0;
 	for (const { model, tokens } of calls) {
