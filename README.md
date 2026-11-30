@@ -2,7 +2,22 @@
 
 Benchamel benchmarks coding agents inside a simulated company. It compares an agent using a tool or a harness against the same agent without it.
 
+[![npm](https://img.shields.io/npm/v/benchamel?logo=npm)](https://www.npmjs.com/package/benchamel)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Our long-term goal is measuring companies that run everything from a single repository. So we built Benchamel to help measure that.
+
+## Install
+
+Benchamel needs [Bun](https://bun.sh) 1.3.4 or later and [Docker](https://www.docker.com) with Compose.
+
+```sh
+bun add -g benchamel
+benchamel init my-bench
+cd my-bench
+cp .env.example .env    # then add your model keys and private runs repository
+benchamel run opencode-terra discount-code
+```
 
 ## Layout
 
