@@ -11,7 +11,7 @@ const KEYS: Record<string, string> = {
 	anthropic: 'ANTHROPIC_API_KEY',
 	google: 'GEMINI_API_KEY',
 	xai: 'XAI_API_KEY',
-	typesafeai: 'TYPESAFEAI_API_KEY'
+	typesafeai: 'TYPESAFE_AI_API_KEY'
 };
 
 // The last value a Dockerfile's ENV lines give a variable, in either ENV form.
