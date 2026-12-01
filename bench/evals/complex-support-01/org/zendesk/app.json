@@ -22,10 +22,10 @@
 						},
 						"public": {
 							"type": "boolean",
-							"description": "True emails it to the requester, false keeps it an internal note. Defaults to true."
+							"description": "True emails it to the requester, false keeps it an internal note."
 						}
 					},
-					"required": ["ticket_id", "body"]
+					"required": ["ticket_id", "body", "public"]
 				}
 			}
 		}
