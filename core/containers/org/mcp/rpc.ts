@@ -1,4 +1,4 @@
-import { apps } from '../store.ts';
+import { apps } from '../data/store.ts';
 import { toolsOf } from './tools.ts';
 
 export const VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26'];

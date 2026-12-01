@@ -1,6 +1,6 @@
-import { hasOrg, orgDir, outputDir } from './config.ts';
+import { hasOrg, orgDir, outputDir } from '../config.ts';
 import { checkManifest } from './manifest.ts';
-import type { App, Item } from './types.ts';
+import type { App, Item } from '../types.ts';
 
 const postedFile = (key: string) => `${outputDir}/${key}.json`;
 

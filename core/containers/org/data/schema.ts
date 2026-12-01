@@ -1,4 +1,4 @@
-import type { Schema } from './types.ts';
+import type { Schema } from '../types.ts';
 
 export const isObject = (value: unknown): value is Record<string, unknown> =>
 	!!value && typeof value === 'object' && !Array.isArray(value);

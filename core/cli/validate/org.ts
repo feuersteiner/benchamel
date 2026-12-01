@@ -1,4 +1,4 @@
-import { checkManifest } from '../../containers/org/manifest.ts';
+import { checkManifest } from '../../containers/org/data/manifest.ts';
 import type { App } from '../../containers/org/types.ts';
 import { exists } from '../add.ts';
 

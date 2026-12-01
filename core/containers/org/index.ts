@@ -1,7 +1,7 @@
 import { serveApi } from './api.ts';
 import { port } from './config.ts';
 import { serveMcp } from './mcp/index.ts';
-import { apps, index } from './store.ts';
+import { apps, index } from './data/store.ts';
 
 const error = (status: number, message: string) => Response.json({ error: message }, { status });
 

@@ -1,4 +1,4 @@
-import { outputDir } from './config.ts';
+import { outputDir } from '../config.ts';
 import { readJson, save } from './store.ts';
 
 const latencyFile = `${outputDir}/.latency.json`;

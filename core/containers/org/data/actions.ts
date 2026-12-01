@@ -2,7 +2,7 @@
 import { addLatency } from './latency.ts';
 import { checkItem } from './schema.ts';
 import { all, post, resourceOf } from './store.ts';
-import type { Item, Outcome } from './types.ts';
+import type { Item, Outcome } from '../types.ts';
 
 const fail = (status: number, error: string): Outcome => ({ status, body: { error } });
 

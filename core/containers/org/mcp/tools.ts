@@ -1,5 +1,5 @@
-import { create, get, list } from '../actions.ts';
-import { apps } from '../store.ts';
+import { create, get, list } from '../data/actions.ts';
+import { apps } from '../data/store.ts';
 import type { Tool } from './types.ts';
 
 // An app's tools are its REST calls: <resource>_list, <resource>_get and, where the resource

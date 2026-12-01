@@ -1,5 +1,5 @@
-import { create, get, list } from './actions.ts';
-import { resourceOf } from './store.ts';
+import { create, get, list } from './data/actions.ts';
+import { resourceOf } from './data/store.ts';
 import type { Outcome } from './types.ts';
 
 const send = ({ status, body }: Outcome) => Response.json(body, { status });
