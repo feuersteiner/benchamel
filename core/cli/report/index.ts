@@ -1,6 +1,7 @@
 import { command } from 'clinguini';
-import { collectResults, summarise } from './collect.ts';
-import type { AgentSummary } from './collect.ts';
+import { collectResults } from './collect.ts';
+import { summarise } from './summary.ts';
+import type { AgentSummary } from './types.ts';
 
 const table = (summaries: AgentSummary[]) => {
 	const rows = [

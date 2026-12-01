@@ -1,28 +1,6 @@
 import { exists } from '../add.ts';
 import { FRONTMATTER, parseYaml } from '../validate/eval.ts';
-
-// One run's result.json, as `run` writes it and `judge` adds the score to, with its eval's tags
-// and rating.
-export interface Result {
-	agent: string;
-	eval: string;
-	run: string;
-	durationMs: number;
-	costUsd: number;
-	contextTokens: number;
-	score?: number;
-	tags?: string[];
-	rating?: number;
-}
-
-export interface AgentSummary {
-	agent: string;
-	runs: number;
-	judged: number;
-	meanScore: number | null;
-	totalCost: number;
-	meanDurationMs: number;
-}
+import type { Result } from './types.ts';
 
 // The tags and rating from an eval's task.md frontmatter; either is left out if it is missing.
 const evalInfo = async (dir: string) => {
@@ -66,21 +44,3 @@ export const collectResults = async (bench: string) => {
 		(a, b) => a.agent.localeCompare(b.agent) || a.eval.localeCompare(b.eval)
 	);
 };
-
-const mean = (values: number[]) =>
-	values.length === 0 ? null : values.reduce((sum, value) => sum + value, 0) / values.length;
-
-// Per agent, sorted by id: every run counts for cost and duration, judged runs for the score.
-export const summarise = (results: Result[]): AgentSummary[] =>
-	[...new Set(results.map((result) => result.agent))].map((agent) => {
-		const runs = results.filter((result) => result.agent === agent);
-		const scores = runs.flatMap((run) => (run.score === undefined ? [] : [run.score]));
-		return {
-			agent,
-			runs: runs.length,
-			judged: scores.length,
-			meanScore: mean(scores),
-			totalCost: runs.reduce((sum, run) => sum + run.costUsd, 0),
-			meanDurationMs: mean(runs.map((run) => run.durationMs)) ?? 0
-		};
-	});
