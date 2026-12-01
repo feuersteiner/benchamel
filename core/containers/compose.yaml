@@ -1,5 +1,5 @@
-# One run is one compose project. `up` starts the agent and the org APIs; the judge has its own profile.
-# Host paths: AGENT_DIR is agents/<agent-id>, EVAL_DIR evals/<eval-id>, RUN_DIR runs/private/<agent-id>/<eval-id>/<run-id>.
+# One run is one compose project. `up` starts the agent and the org APIs.
+# Host paths: AGENT_DIR is agents/<agent-id>, EVAL_DIR evals/<eval-id>.
 # Inputs are read-only mounts or copied in. No container writes to the host: the CLI copies outputs out.
 
 x-keys: &keys
@@ -43,23 +43,6 @@ services:
       - ./org:/app:ro
       - ${EVAL_DIR:?}:/eval:ro
     networks: [private]
-
-  judge:
-    image: benchamel-judge
-    profiles: [judge]
-    build:
-      context: ./judge
-      additional_contexts:
-        benchamel: service:base
-    environment:
-      <<: *keys
-      MODEL: ${JUDGE_MODEL:-openai/gpt-6.1-sol}
-    volumes:
-      # The run's outputs, without its result.json, which the judge writes its own of.
-      - ${RUN_DIR:?}/workdir.zip:/private/workdir.zip:ro
-      - ${RUN_DIR:?}/turns.jsonl:/private/turns.jsonl:ro
-      - ${RUN_DIR:?}/output:/private/output:ro
-      - ${EVAL_DIR:?}/judge.md:/judge.md:ro
 
 # The task without its frontmatter, copied into the agent's container by compose.
 configs:

@@ -1,5 +1,5 @@
 import { exists } from '../add.ts';
-import { composeFile } from './compose.ts';
+import { judgeModel } from '../judge/evaluate/jev.ts';
 import type { Need } from './types.ts';
 
 const KEYS: Record<string, string> = {
@@ -48,10 +48,5 @@ export const checkRunEnv = async (agentDir: string, privateDir: string) => {
 	check(needs);
 };
 
-// JUDGE_MODEL, or the default compose.yaml gives it.
-export const checkJudgeEnv = async () => {
-	const fallback = (await Bun.file(composeFile).text()).match(/\$\{JUDGE_MODEL:-([^}]+)\}/)?.[1];
-	const model = process.env.JUDGE_MODEL || fallback;
-	if (!model) throw new Error('Set JUDGE_MODEL: compose.yaml gives it no default.');
-	check([modelKey(model, "the judge's model")]);
-};
+// The key for the Jev model the judge asks.
+export const checkJudgeEnv = () => check([modelKey(judgeModel(), "the judge's model")]);

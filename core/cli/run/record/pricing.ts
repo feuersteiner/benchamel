@@ -1,7 +1,7 @@
-import { absolute } from '../add.ts';
+import { absolute } from '../../add.ts';
 import type { Pricing, Tokens } from './types.ts';
 
-const dir = absolute(`${import.meta.dir}/../../pricing`);
+const dir = absolute(`${import.meta.dir}/../../../pricing`);
 
 export const loadPricing = async () => {
 	const prices = new Map<string, Pricing>();

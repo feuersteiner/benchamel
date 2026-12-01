@@ -1,9 +1,9 @@
 import { command } from 'clinguini';
 import { exists, target } from '../add.ts';
-import { collect } from './collect.ts';
-import { cleanly, compose, follow, projectName } from './compose.ts';
+import { collect } from './docker/collect.ts';
+import { cleanly, compose, follow, projectName } from './docker/compose.ts';
 import { checkRunEnv } from './preflight.ts';
-import { loadPricing, priceFor } from './pricing.ts';
+import { loadPricing, priceFor } from './record/pricing.ts';
 import {
 	claimRunFolder,
 	newRunId,
@@ -11,8 +11,8 @@ import {
 	privateRoot,
 	runFolder,
 	writeResult
-} from './private.ts';
-import { imageModel, summarise } from './result.ts';
+} from './record/private.ts';
+import { imageModel, summarise } from './record/result.ts';
 
 const FRONTMATTER = /^---\r?\n[\s\S]*?\r?\n---(\r?\n|$)/;
 
@@ -45,7 +45,6 @@ export const run = command({
 		const image = `benchamel/${agentId}:${evalId}`;
 		const project = compose(projectName('run', agentId, evalId), {
 			...env,
-			RUN_DIR: dir,
 			AGENT_IMAGE: image,
 			TASK_TEXT: task.replace(FRONTMATTER, '').trim() + '\n'
 		});

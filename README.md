@@ -25,13 +25,12 @@ benchamel run opencode-terra discount-code
 package.json                     the Bun workspace
 core/                            the `benchamel` package, what people install
 ├── cli/                         one script per command
+│   └── judge/                   the judge: checks in code and yes/no questions to Jev
 ├── templates/                   the starting files for a new agent and a new eval
 └── containers/                  the base containers, each in its own folder
-    ├── compose.yaml             how they start: agent and org APIs for a run, judge after it
+    ├── compose.yaml             how they start: the agent and the org APIs for a run
     ├── agent/
     │   └── Dockerfile           the image every agent starts from
-    ├── judge/
-    │   └── Dockerfile           the judge, an agent like any other
     └── org/
         └── index.ts             the organisation's apps, each served as a REST API and an MCP server
 bench/                           our own bench, laid out the way `benchamel init` creates one
@@ -42,7 +41,7 @@ bench/                           our own bench, laid out the way `benchamel init
 ├── evals/
 │   └── <eval-id>/
 │       ├── task.md              what the agent is asked to do, plus tags and rating
-│       ├── judge.md             what a good result looks like, for the judge
+│       ├── judge.yaml           how a run is scored: yes/no rules and their points
 │       ├── base/                the repo the agent works in
 │       └── org/                 the organisation, one folder per app
 └── runs/
@@ -67,9 +66,9 @@ The `benchamel` CLI lets anyone set up a bench of their own in a directory and t
 
 - **`benchamel init`:** sets up a bench in a directory: `agents/`, `evals/` and `runs/`, with one starter agent and eval from the templates.
 - **`benchamel add`:** creates a new agent or eval by copying its template into `agents/<agent-id>/` or `evals/<eval-id>/`.
-- **`benchamel validate`:** checks an agent or an eval before a run. For an eval: `task.md` has tags and a rating from 1 to 3, `judge.md` exists, `base/` exists, and every app in `org/` has a valid `app.json` and one data file per resource, whose items have unique ids. For an agent: its Dockerfile starts from the base agent, sets `AGENT` and `MODEL`, and builds.
+- **`benchamel validate`:** checks an agent or an eval before a run. For an eval: `task.md` has tags and a rating from 1 to 3, `judge.yaml` follows the judge's schema, `base/` exists, and every app in `org/` has a valid `app.json` and one data file per resource, whose items have unique ids. For an agent: its Dockerfile starts from the base agent, sets `AGENT` and `MODEL`, and builds.
 - **`benchamel run`:** runs an agent on an eval. It is a single Docker Compose call.
-- **`benchamel judge`:** scores the latest run of an agent on an eval. It is also a single Docker Compose call.
+- **`benchamel judge`:** scores the latest run of an agent on an eval against its `judge.yaml`. It runs locally, with no container.
 - **`benchamel report`:** pools the latest result of each agent on each eval, from `runs/results/`, into `report/results.json`, with each eval's tags and rating. The site draws the graphs from it and renders them as PNG files, which the README embeds so its stats stay current.
 
 ## Organisation
@@ -140,13 +139,52 @@ Each run gets its own folder, `runs/private/<agent-id>/<eval-id>/<run-id>/`, nam
 
 ## Judge
 
-The judge is an agent with its own Dockerfile, in `core/containers/judge/`. It shares no context with the agent it scores. It gets the latest run's workdir, output and turns as its repo and the eval's `judge.md` as its task, and writes a score from 0 to 10 to the run's `result.json` and its copy in `runs/results/`. It scores the result, not the process: extra talk and extra POSTs lower the score.
+The judge uses no LLM. Each eval's `judge.yaml` breaks a good result into yes/no rules, each worth points, and the score is a formula over the answers. Code answers most rules. The rest, which only a reader can answer, such as whether a reply tells the customer the fix works, are yes/no questions to Jev, Typesafe AI's decision model, which answers with a probability instead of writing text.
 
-The judge is the third container in `compose.yaml`. A run does not start it. The `judge` command starts it alone once the run is over, so it cannot reach the organisation's APIs, and a run can be judged again later without running the agent again.
+```yaml
+context: A shop's support desk. In case C-1042, Dana reported that her discount code took 10 cents off.
+extra: -1
+
+recipients:
+  dana: { post: support/replies, where: { caseId: C-1042 }, points: 2 }
+
+checks:
+  - run: bun test
+    points: 3
+
+questions:
+  - ask: Does it tell Dana that her discount code now works?
+    about: [dana]
+    points: 2
+  - ask: Does it promise a refund?
+    about: [dana]
+    points: -1
+
+quality:
+  - ask: Is it short and polite?
+    about: [dana]
+```
+
+- **`recipients`:** who the agent should tell. Each names an app resource the agent posts to, the fields a post must match (`where`), and its `points`: earned when the recipient got at least one post, lost when it got none.
+- **`checks`:** shell commands, run in the workdir in order. Exit 0 earns the `points`. A `required` check that fails sets the score to 0 and stops the judging, so no repo code runs after a failed integrity check.
+- **`questions`:** yes/no questions to Jev about the posts to the recipients in `about`. Jev reads them as JSON, with the eval's `context`. Yes earns the `points`, which are negative for saying more than needed. A `breach` answered yes sets the score to 0.
+- **`quality`:** more questions to Jev, worth no points. The share answered yes multiplies the score.
+- **`extra`:** what each post to no recipient is worth, such as a reply on the wrong case. Side posts that serve the task are recipients worth 0 points.
+- **Score:** all points earned, plus the extra, divided by the most points a run can earn, kept between 0 and 1, times the quality share, out of 10.
+
+[core/cli/judge/example.yaml](core/cli/judge/example.yaml) shows every field, with comments. `benchamel validate eval` checks `judge.yaml` against this schema, and that each recipient names a real app resource in `org/`. The judge writes its score to the run's `result.json` and its copy in `runs/results/`, with every answer under `judge`, so each point traces back to one entry.
+
+The judge runs locally, in the CLI, once the run is over. It unzips a copy of the run's workdir into a temporary folder and reads its `output/`, so the run's own files never change, and a run can be judged again later without running the agent again. Checks use the tools on your machine: case 01's, for instance, need `jq` and `shasum`.
 
 ## Why build a new harness
 
 We started working on Benchamel, then discovered [Harbor](https://github.com/harbor-framework/harbor). It is a cool project. We kept building our own simply because we wanted a slightly different kind of bench.
+
+The biggest difference is the judge. Scoring open-ended work usually means an LLM judge reading a rubric: slow, costly, and two readings of the same run can disagree. Benchamel breaks the rubric into yes/no rules instead. Code answers what it can, Jev answers the rest with a probability, and a fixed formula adds them up. The same answers always give the same score, and every point traces back to one rule.
+
+## Roadmap
+
+- **Judge questions through agentests:** agentests v2 will run the judge's questions, and prove each one on labeled examples before it scores real runs.
 
 ## License
 

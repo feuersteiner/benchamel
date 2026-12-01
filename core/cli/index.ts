@@ -2,7 +2,7 @@
 import { clinguini } from 'clinguini';
 import { add } from './add.ts';
 import { init } from './init.ts';
-import { judge } from './judge.ts';
+import { judge } from './judge/index.ts';
 import { report } from './report/index.ts';
 import { run } from './run/index.ts';
 import { validate } from './validate/index.ts';

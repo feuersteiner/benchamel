@@ -29,6 +29,7 @@
 		"prepack": "cp ../README.md ../LICENSE ."
 	},
 	"dependencies": {
+		"@typesafe-ai/sdk": "0.7.0",
 		"clinguini": "^1.0.1"
 	},
 	"keywords": [

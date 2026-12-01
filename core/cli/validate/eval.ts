@@ -1,4 +1,5 @@
 import { exists } from '../add.ts';
+import { checkJudgeFile } from '../judge/schema/index.ts';
 import { checkOrg } from './org.ts';
 
 export const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/;
@@ -29,7 +30,7 @@ const checkTask = async (dir: string) => {
 
 export const checkEval = async (dir: string) => {
 	const errors = await checkTask(dir);
-	if (!(await Bun.file(`${dir}/judge.md`).exists())) errors.push('judge.md is missing.');
+	errors.push(...(await checkJudgeFile(dir)));
 	if (!(await exists(`${dir}/base`))) errors.push('base/ is missing.');
 	return [...errors, ...(await checkOrg(`${dir}/org`))];
 };

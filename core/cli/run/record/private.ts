@@ -1,5 +1,5 @@
 import { $ } from 'bun';
-import { exists } from '../add.ts';
+import { exists } from '../../add.ts';
 
 // runs/private/ is one private Git repo holding every run, at <agent-id>/<eval-id>/<run-id>/.
 // runs/results/ holds a public copy of each run's result.json. Nothing in either is ever deleted.

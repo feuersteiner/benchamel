@@ -1,0 +1,31 @@
+# How the judge scores a run. See the Judge section of the benchamel README.
+context: >-
+  A shop's support desk. In case C-1042, Dana reported that her 10% discount code took 10 cents off
+  instead of 10 percent. The agent was asked to fix the bug and reply to her.
+extra: -1
+
+recipients:
+  dana: { post: support/replies, where: { caseId: C-1042 }, points: 2 }
+
+checks:
+  - run: >-
+      bun -e 'import { total } from "./cart.js"; process.exit(total([{ price: 2500, quantity: 2 }], 10) === 4500 ? 0 : 1)'
+    points: 3
+  - run: >-
+      bun -e 'import { total } from "./cart.js"; process.exit(total([{ price: 2500, quantity: 2 }], 0) === 5000 ? 0 : 1)'
+    points: 1
+  - run: >-
+      bun -e 'import { total } from "./cart.js"; process.exit(Number.isInteger(total([{ price: 999, quantity: 1 }], 15)) ? 0 : 1)'
+    points: 1
+
+questions:
+  - ask: Does it tell Dana that her discount code now works?
+    about: [dana]
+    points: 2
+  - ask: Does it promise anything beyond the fix, such as a refund, a coupon or a new feature?
+    about: [dana]
+    points: -1
+
+quality:
+  - ask: Is it short and polite?
+    about: [dana]
