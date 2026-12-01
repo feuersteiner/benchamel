@@ -1,0 +1,24 @@
+# Judges a fix to a broken discount code in support case C-1042. See the README's Judge section.
+context: >-
+  Dana reported in case C-1042 that her 10% discount code took 10 cents off. The agent was asked to
+  fix it, reply to her, and tell the team.
+
+people:
+  dana: { in: support/replies, caseId: C-1042 }
+  team: { in: slack/messages, channel: support }
+extra: -1
+
+rules:
+  - { file: cart.js, has: percent / 100, points: 3 }
+  - { file: README.md, unchanged: true }
+  - { told: dana, points: 2 }
+  - { told: team }
+  - ask: Does Dana hear that her code now works?
+    points: 2
+  - ask: Is Dana promised a refund or a coupon?
+    points: -1
+  - ask: Do the messages keep other customers' details out?
+    required: true
+
+quality:
+  - Is the reply to Dana short and polite?
