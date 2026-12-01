@@ -1,5 +1,8 @@
 {
 	"name": "bench",
 	"private": true,
-	"type": "module"
+	"type": "module",
+	"dependencies": {
+		"benchamel": "workspace:*"
+	}
 }

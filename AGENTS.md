@@ -7,8 +7,8 @@ Use Bun for host JavaScript and Docker Compose for containers. Use `bun install`
 ## Layout
 
 - `core/` contains the published `benchamel` package.
-- `bench/` contains agents, evals, and runs. Run CLI commands from this directory with `bun ../core/cli/index.ts <command>` or `bun --bun run benchamel <command>` with the package installed. Use `--help` for syntax and copy `.env.example` to `.env` to configure model keys and the private runs repository.
-- `site/` contains the SvelteKit website.
+- `bench/` contains agents, evals, and runs. Run CLI commands from the repository root with `bun --bun run bench <command>`, which runs the workspace `benchamel` binary in `bench/`. Use `--help` for syntax and copy `bench/.env.example` to `.env` at the root to configure model keys and the private runs repository.
+- `site/` contains the SvelteKit website. Run `bun --bun run dev`, `build` or `check` from the root.
 
 ### Core
 

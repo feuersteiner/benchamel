@@ -19,6 +19,10 @@
 		"typescript-eslint": "^8.60.1"
 	},
 	"scripts": {
+		"bench": "cd bench && bun --env-file=../.env --bun run benchamel",
+		"dev": "cd site && bun --bun run dev",
+		"build": "cd site && bun --bun run build",
+		"check": "cd site && bun --bun run check",
 		"lint": "prettier --check --config prettier.config.js . && eslint --config eslint.config.js .",
 		"format": "prettier --write --config prettier.config.js ."
 	}

@@ -59,7 +59,7 @@ bench/                           our own bench, laid out the way `benchamel init
 site/                            the website, built with SvelteKit and bref-ui
 ```
 
-The repo is a Bun monorepo in three parts. `core/` is the package people install. `bench/` is our own library of agents, evals and runs. `site/` is the website. Evals are rated from 1 (everything scattered behind APIs) to 3 (everything in the repo).
+The repo is a Bun monorepo in three parts. `core/` is the package people install. `bench/` is our own library of agents, evals and runs. `site/` is the website. Every script runs from the root: `bun --bun run bench <command>` for the CLI on our bench, and `dev`, `build`, `check` and `lint`. Evals are rated from 1 (everything scattered behind APIs) to 3 (everything in the repo).
 
 ## CLI
 
