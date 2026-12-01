@@ -5,6 +5,7 @@ import svelte from 'eslint-plugin-svelte';
 import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import globals from 'globals';
 import ts from 'typescript-eslint';
+import { siteTypescriptOverrides, typescriptConfig } from '../eslint-rules.js';
 
 const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 
@@ -40,5 +41,7 @@ export default defineConfig(
 		// Override or add rule settings here, such as:
 		// 'svelte/button-has-type': 'error'
 		rules: {}
-	}
+	},
+	typescriptConfig,
+	...siteTypescriptOverrides
 );
