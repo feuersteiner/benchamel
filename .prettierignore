@@ -13,3 +13,6 @@ bun.lockb
 
 # Eval repos, kept byte for byte as the agent receives them
 bench/evals/*/base/
+
+# Private run outputs, kept as the run wrote them.
+bench/runs/private/
