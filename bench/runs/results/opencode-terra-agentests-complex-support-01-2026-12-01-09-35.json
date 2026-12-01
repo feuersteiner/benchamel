@@ -1,0 +1,9 @@
+{
+	"agent": "opencode-terra-agentests",
+	"eval": "complex-support-01",
+	"run": "2026-12-01-09-35",
+	"durationMs": 196981,
+	"costUsd": 0.136799,
+	"contextTokens": 65468,
+	"score": 8
+}
