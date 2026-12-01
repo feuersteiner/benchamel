@@ -1,0 +1,37 @@
+[
+	{
+		"id": "G-901",
+		"name": "Arjun Mehta",
+		"job": "J-41",
+		"stage": "onsite",
+		"next_step": "Onsite on 2024-03-05"
+	},
+	{
+		"id": "G-904",
+		"name": "Clara Jensen",
+		"job": "J-41",
+		"stage": "take-home",
+		"next_step": "Take-home due 2024-03-04"
+	},
+	{
+		"id": "G-907",
+		"name": "Tomasz Nowak",
+		"job": "J-43",
+		"stage": "recruiter screen",
+		"next_step": "Screen with Hana on 2024-03-06"
+	},
+	{
+		"id": "G-908",
+		"name": "Leila Haddad",
+		"job": "J-43",
+		"stage": "application review",
+		"next_step": "Review by Niko"
+	},
+	{
+		"id": "G-880",
+		"name": "Bea Lund",
+		"job": "J-38",
+		"stage": "hired",
+		"next_step": null
+	}
+]

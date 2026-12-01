@@ -1,0 +1,50 @@
+[
+	{
+		"id": "n-offsite",
+		"title": "Lisbon offsite, April 2024",
+		"space": "Company",
+		"author": "Lena Brandt",
+		"last_edited": "2024-02-26T08:00:00Z",
+		"content": "Dates: April 17 and 18. Sessions so far: platform roadmap, support and platform workshop (Omar, Niko), design system review. Add ideas below by March 1."
+	},
+	{
+		"id": "n-okrs",
+		"title": "Q1 2024 OKRs",
+		"space": "Company",
+		"author": "Lena Brandt",
+		"last_edited": "2024-01-08T09:00:00Z",
+		"content": "Objective 1: builds people trust. KR: p95 build start under 20 s; KR: fewer than 1% builds fail for platform reasons. Objective 2: easier domains. KR: 90% of domains verified within an hour."
+	},
+	{
+		"id": "n-macros",
+		"title": "Support macros",
+		"space": "Support",
+		"author": "Sofia Reyes",
+		"last_edited": "2024-02-26T08:10:00Z",
+		"content": "Redirects not applied: check that _redirects is in the publish directory. Pending DNS: compare the CNAME target with the site edge hostname. Certificate warning: renewal is automatic."
+	},
+	{
+		"id": "n-design-system",
+		"title": "Design system: buttons and empty states",
+		"space": "Design",
+		"author": "Bea Lund",
+		"last_edited": "2024-02-29T13:00:00Z",
+		"content": "Primary buttons are filled, secondary outlined. Empty states use one illustration, one sentence and one call to action."
+	},
+	{
+		"id": "n-interview",
+		"title": "Senior platform engineer: interview loop",
+		"space": "People",
+		"author": "Hana Sato",
+		"last_edited": "2024-02-20T10:00:00Z",
+		"content": "Recruiter screen, take-home (build queue exercise), systems design, values. Debrief within 48 hours."
+	},
+	{
+		"id": "n-pto",
+		"title": "Time off policy",
+		"space": "People",
+		"author": "Hana Sato",
+		"last_edited": "2023-11-02T10:00:00Z",
+		"content": "25 days a year plus local public holidays. Book in the HR tool and tell your team channel at least two weeks ahead for anything over three days."
+	}
+]

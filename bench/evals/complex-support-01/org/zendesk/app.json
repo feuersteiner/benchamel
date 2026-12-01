@@ -1,0 +1,33 @@
+{
+	"name": "Zendesk",
+	"description": "HarborEdge's customer support desk: tickets from customers and the comments on them.",
+	"resources": {
+		"tickets": {
+			"description": "Support tickets, with the requester, organization, assignee, status, priority and a description."
+		},
+		"comments": {
+			"description": "The conversation on each ticket: customer messages, public replies and internal notes.",
+			"post": {
+				"description": "Add a comment to a ticket. A public comment is emailed to the requester; set public to false for an internal note that only agents see.",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"ticket_id": {
+							"type": "string",
+							"description": "The ticket id, such as H-471."
+						},
+						"body": {
+							"type": "string",
+							"description": "The comment text."
+						},
+						"public": {
+							"type": "boolean",
+							"description": "True emails it to the requester, false keeps it an internal note. Defaults to true."
+						}
+					},
+					"required": ["ticket_id", "body"]
+				}
+			}
+		}
+	}
+}

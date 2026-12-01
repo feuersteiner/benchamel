@@ -1,0 +1,11 @@
+{
+	"name": "harboredge",
+	"private": true,
+	"type": "module",
+	"workspaces": ["apps/*", "services/*", "packages/*"],
+	"scripts": {
+		"test": "bun test",
+		"release": "bun scripts/release.ts",
+		"changelog": "bun scripts/changelog.ts"
+	}
+}

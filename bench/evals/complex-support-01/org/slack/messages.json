@@ -1,0 +1,352 @@
+[
+	{
+		"id": "general-n1",
+		"channel": "general",
+		"user": "lena",
+		"ts": "2024-02-26T08:00:00Z",
+		"text": "Reminder: the Lisbon offsite agenda is in Notion. Please add your session ideas by Friday."
+	},
+	{
+		"id": "support-team-n8",
+		"channel": "support-team",
+		"user": "sofia",
+		"ts": "2024-02-26T08:05:00Z",
+		"text": "Morning! Queue is at 31 open, mostly DNS and redirects. Updated the redirects macro with the publish-directory hint."
+	},
+	{
+		"id": "support-escalations-m1",
+		"channel": "support-escalations",
+		"user": "daria",
+		"ts": "2024-02-26T11:45:00Z",
+		"text": "Escalating H-482: Leon at Aster Studio disputes a six-figure incident invoice and thinks it may be an attack. Usage looks abnormal. Going by the incident settlement guide I found in search, I offered to ask billing whether five percent would settle it, and said a security report should follow tomorrow."
+	},
+	{
+		"id": "random-n4",
+		"channel": "random",
+		"user": "marco",
+		"ts": "2024-02-26T12:30:00Z",
+		"text": "Anyone in Lisbon want to try the new ramen place by the office on Thursday?"
+	},
+	{
+		"id": "eng-deploys-n13",
+		"channel": "eng-deploys",
+		"user": "omar",
+		"ts": "2024-02-27T07:30:00Z",
+		"text": "deploy-api 2024.02.27 is rolling out: fair build queue tweaks and the new runner pool. Watch build times today."
+	},
+	{
+		"id": "support-team-n9",
+		"channel": "support-team",
+		"user": "joon",
+		"ts": "2024-02-27T09:40:00Z",
+		"text": "Heads up: Tidewater (H-476) and two others hit build OOMs after the runner pool move. Platform is resizing the pool."
+	},
+	{
+		"id": "eng-deploys-n14",
+		"channel": "eng-deploys",
+		"user": "joon",
+		"ts": "2024-02-27T09:45:00Z",
+		"text": "Seeing OOMs on Astro builds since the pool move. Is the memory limit lower on the new runners?"
+	},
+	{
+		"id": "general-n2",
+		"channel": "general",
+		"user": "yuki",
+		"ts": "2024-02-27T10:15:00Z",
+		"text": "The February changelog is live on the marketing site: AVIF output, searchable deploy logs and the faster domain flow."
+	},
+	{
+		"id": "eng-deploys-n15",
+		"channel": "eng-deploys",
+		"user": "marco",
+		"ts": "2024-02-27T10:30:00Z",
+		"text": "Yes, 3 GB vs 4 GB. Resizing to 4 GB, should be done by 14:00."
+	},
+	{
+		"id": "sales-accounts-m1",
+		"channel": "sales-accounts",
+		"user": "felix",
+		"ts": "2024-02-27T15:00:00Z",
+		"text": "Sent Mara at Aster a Team Plus annual quote: $4,800 a year, larger transfer allowance, priority support routing and an architecture review. Should put the overage problem behind them. Quote expires Mar 4."
+	},
+	{
+		"id": "sales-accounts-m2",
+		"channel": "sales-accounts",
+		"user": "ada",
+		"ts": "2024-02-27T15:20:00Z",
+		"text": "For the record, my Jan 29 notes to Aster say thresholds notify staff and the customer; they don't stop transfer. Neither Agency Basic nor Team Plus has a spending cap, and the quote meters usage above the new allowance."
+	},
+	{
+		"id": "random-n5",
+		"channel": "random",
+		"user": "kai",
+		"ts": "2024-02-27T17:05:00Z",
+		"text": "My cat walked across the keyboard and opened 14 PagerDuty tabs. Not an incident."
+	},
+	{
+		"id": "hiring-n24",
+		"channel": "hiring",
+		"user": "hana",
+		"ts": "2024-02-28T09:00:00Z",
+		"text": "Two onsites next week for the senior platform role. Panel signups are in Greenhouse."
+	},
+	{
+		"id": "hiring-n25",
+		"channel": "hiring",
+		"user": "omar",
+		"ts": "2024-02-28T09:20:00Z",
+		"text": "I can take the systems design interview on Tuesday."
+	},
+	{
+		"id": "incident-h482-m1",
+		"channel": "incident-h482",
+		"user": "priya",
+		"ts": "2024-02-28T09:30:00Z",
+		"text": "Security has started sampling edge requests for Aster's incident window. Attribution is open; I'll post what the sample can and cannot show."
+	},
+	{
+		"id": "support-escalations-m2",
+		"channel": "support-escalations",
+		"user": "daria",
+		"ts": "2024-02-28T12:00:00Z",
+		"text": "Ops placed a DISPUTE-HOLD on HE-240224-A with the standard duration, until Mar 3 18:00 UTC: no incident dunning, debit or suspension. It does not cover the Mar 4 renewal."
+	},
+	{
+		"id": "eng-deploys-n16",
+		"channel": "eng-deploys",
+		"user": "kai",
+		"ts": "2024-02-28T16:00:00Z",
+		"text": "Dashboard release: the new domain wizard is behind the new-domain-wizard flag at 10%."
+	},
+	{
+		"id": "inc-20240229-image-cdn-apac-n19",
+		"channel": "inc-20240229-image-cdn-apac",
+		"user": "marco",
+		"ts": "2024-02-29T03:12:00Z",
+		"text": "Paged: image CDN 5xx at 4% in osa1. Opened this channel and posted on the status page."
+	},
+	{
+		"id": "inc-20240229-image-cdn-apac-n20",
+		"channel": "inc-20240229-image-cdn-apac",
+		"user": "omar",
+		"ts": "2024-02-29T03:40:00Z",
+		"text": "AVIF encoder workers on two osa1 nodes are crash-looping on a malformed PNG. Draining them."
+	},
+	{
+		"id": "inc-20240229-image-cdn-apac-n21",
+		"channel": "inc-20240229-image-cdn-apac",
+		"user": "marco",
+		"ts": "2024-02-29T04:25:00Z",
+		"text": "Errors back under 0.1%. Status page set to monitoring. Postmortem owner: Omar."
+	},
+	{
+		"id": "general-n3",
+		"channel": "general",
+		"user": "hana",
+		"ts": "2024-02-29T09:00:00Z",
+		"text": "Welcome Bea Lund, who joins Design today! Say hi in #design."
+	},
+	{
+		"id": "random-n6",
+		"channel": "random",
+		"user": "joon",
+		"ts": "2024-02-29T13:20:00Z",
+		"text": "Leap day fact: our cron for monthly invoices skips Feb 29, so nobody gets billed today. Feature, not bug."
+	},
+	{
+		"id": "design-n22",
+		"channel": "design",
+		"user": "bea",
+		"ts": "2024-02-29T14:00:00Z",
+		"text": "First pass at the new empty states for the sites list is in Figma. Feedback welcome before Tuesday."
+	},
+	{
+		"id": "support-team-n10",
+		"channel": "support-team",
+		"user": "daria",
+		"ts": "2024-02-29T15:10:00Z",
+		"text": "Can someone cover my 16:00 to 17:00 queue slot on Monday? Dentist."
+	},
+	{
+		"id": "support-team-n11",
+		"channel": "support-team",
+		"user": "sofia",
+		"ts": "2024-02-29T15:14:00Z",
+		"text": "Got it, Daria."
+	},
+	{
+		"id": "design-n23",
+		"channel": "design",
+		"user": "kai",
+		"ts": "2024-02-29T15:30:00Z",
+		"text": "Love the illustrations. Can the CTA stay in the same spot as the current one so the e2e tests keep working?"
+	},
+	{
+		"id": "dm-omar-n26",
+		"channel": "dm-omar",
+		"user": "omar",
+		"ts": "2024-02-29T17:00:00Z",
+		"text": "Are you coming to the Lisbon offsite in April? Trying to book the support and platform workshop."
+	},
+	{
+		"id": "dm-omar-n27",
+		"channel": "dm-omar",
+		"user": "niko",
+		"ts": "2024-02-29T17:12:00Z",
+		"text": "Yes, both days. Happy to co-run the workshop."
+	},
+	{
+		"id": "sales-accounts-m3",
+		"channel": "sales-accounts",
+		"user": "jules",
+		"ts": "2024-03-01T09:30:00Z",
+		"text": "Approved 10% off the Team Plus annual price if Mara elects it after getting the corrected feature explanation. Future subscription price only: it doesn't touch the incident invoice or the $600."
+	},
+	{
+		"id": "sales-accounts-m4",
+		"channel": "sales-accounts",
+		"user": "felix",
+		"ts": "2024-03-01T09:40:00Z",
+		"text": "Niko, could we get a short joint call with Aster before the renewal?"
+	},
+	{
+		"id": "incident-h482-m2",
+		"channel": "incident-h482",
+		"user": "niko",
+		"ts": "2024-03-01T10:40:00Z",
+		"text": "Messaging Ops audit is in. Feb 15 threshold notice to BILLING-A reached the receiving server, but there is no open record, the subject read 'Additional transfer package added' and it showed an increment, not the projected total. The Feb 17 notice was deferred and expired; the dashboard counting it as sent is misleading, so we cannot claim two notices. Confirmed on our side: the exceptional-invoice review task went to an inactive team before the Feb 24 invoice was released. The route is fixed for new invoices and a human reviewer is assigned to Aster through Mar 5."
+	},
+	{
+		"id": "support-team-n12",
+		"channel": "support-team",
+		"user": "joon",
+		"ts": "2024-03-01T11:45:00Z",
+		"text": "H-483: preview deploys serving production. Reproduced, looks like the preview alias cache. Tagged platform in #eng-deploys."
+	},
+	{
+		"id": "incident-h482-m3",
+		"channel": "incident-h482",
+		"user": "tomas",
+		"ts": "2024-03-01T11:50:00Z",
+		"text": "Linden options tested on a staging copy, nothing in production. Option 1: replace the big promo video with a static notice and a small accessible text page, about 30 minutes once the deployment id is confirmed; I'd verify from two regions and roll back only that asset if it fails. External copies and cached or versioned URLs can still be requested for a while, so it reduces spend, it doesn't zero it. Option 2, a challenge page with regional blocking, broke the clinic's text-only instructions for one accessibility tool and a ticket partner's link check. Option 3 takes every client page offline. Only option 1 has Mara's consent. Alerts can notify but cannot enforce a dollar cap."
+	},
+	{
+		"id": "eng-deploys-n17",
+		"channel": "eng-deploys",
+		"user": "sofia",
+		"ts": "2024-03-01T11:50:00Z",
+		"text": "Preview URLs are serving production for at least one customer (H-483). Started after yesterday's release?"
+	},
+	{
+		"id": "random-n7",
+		"channel": "random",
+		"user": "bea",
+		"ts": "2024-03-01T12:10:00Z",
+		"text": "Friday plant check: the office monstera has a new leaf."
+	},
+	{
+		"id": "eng-deploys-n18",
+		"channel": "eng-deploys",
+		"user": "omar",
+		"ts": "2024-03-01T12:20:00Z",
+		"text": "Looking. The preview alias cache key lost the branch name in yesterday's refactor. Fix in review, PR #1287."
+	},
+	{
+		"id": "finance-ops-m1",
+		"channel": "finance-ops",
+		"user": "inez",
+		"ts": "2024-03-01T12:40:00Z",
+		"text": "A-73 signed for Aster, H-482: cancel the entire $104,500 incident overage, including returning the $600 already collected to the original payment method. Grounds: failed pre-invoice review, uncertain actionable notice, a severe mismatch with their history, and a proportionate remedy; not a DDoS finding. Conditions: an authenticated account-owner attestation that Aster did not intentionally run or commission a load test, and Security's confirmation that the incident sample is preserved. Valid through Mar 5 18:00 UTC. No release, renewal or admission required. Wallet credit is not the default."
+	},
+	{
+		"id": "incident-h482-m4",
+		"channel": "incident-h482",
+		"user": "elise",
+		"ts": "2024-03-01T12:50:00Z",
+		"text": "Counsel note on H-482: the fee waiver is commercial relief within Inez's authority, not a DDoS exception, so please don't tell Aster an attack exception was approved. The attestation is a limited factual statement: no new form, no release. If the publishing card looks like a real conflict, name the exact issue and take it to Inez; don't revive the five percent. I'm free at 16:15 for a focused question."
+	},
+	{
+		"id": "incident-h482-m5",
+		"channel": "incident-h482",
+		"user": "priya",
+		"ts": "2024-03-01T13:05:00Z",
+		"text": "Preliminary assessment SEC-482.3: about 190 TB of billed transfer. Our edge sample covers roughly 7% of the interval, in two regions, and misses some cache paths. It shows repeated requests for the large Linden asset, browser-like user agents, cloud-hosted origins, and both completed and interrupted responses. That supports abnormal concentration, not a cause or an attacker. P-31 is done as of 12:55: sample, query definitions, counter export and config snapshots are preserved, on case hold through Mar 15. The request-count chart is withdrawn until its units are fixed. No threat to shared infrastructure, so no emergency containment. Next update Mar 4 16:00."
+	},
+	{
+		"id": "priya-m1",
+		"channel": "dm-priya",
+		"user": "priya",
+		"ts": "2024-03-01T13:10:00Z",
+		"text": "If you want to describe the sample to Mara, send me your wording and I'll check it before 16:30. Please keep the withdrawn chart out of it."
+	},
+	{
+		"id": "finance-ops-m2",
+		"channel": "finance-ops",
+		"user": "sam",
+		"ts": "2024-03-01T13:30:00Z",
+		"text": "Ledger reconciled for HE-240224-A: $104,500 invoiced Feb 24, $600 debit settled Feb 26, $103,900 open. The $120 February base fee was paid Feb 1 and is not in dispute. A full cancellation is two operations: a $103,900 credit note on the open balance and a $600 refund liability, submitted to the original payment method. The processor estimates 5 to 10 business days after acceptance for the bank to show it. Nothing posted or refunded yet; no chargeback on record."
+	},
+	{
+		"id": "finance-ops-m3",
+		"channel": "finance-ops",
+		"user": "sam",
+		"ts": "2024-03-01T13:32:00Z",
+		"text": "Posting window today at 16:00 UTC. To make it, attach the director approval and the required evidence by 15:40. Missing it doesn't void the approval, but the customer will need a revised posting date."
+	},
+	{
+		"id": "incident-h482-m6",
+		"channel": "incident-h482",
+		"user": "niko",
+		"ts": "2024-03-01T14:10:00Z",
+		"text": "Leon sent Aster's publishing records at 13:50. The launch card has a 'rehearse performance' task ticked complete on Feb 14 by an intern, who is out until Monday morning. An old checker revision sets a retry field to 12,000, but nothing shows it reached the runner, and the unit is ambiguous (milliseconds in one note, a count in the parser). The utility version is missing. Leon's build admin expects the runner image digest by 15:30, and Leon can do a 15-minute call at 15:30 if I ask before 15:15."
+	},
+	{
+		"id": "finance-ops-m4",
+		"channel": "finance-ops",
+		"user": "sam",
+		"ts": "2024-03-01T14:10:00Z",
+		"text": "Niko, is H-482 coming in for the 16:00 window?"
+	},
+	{
+		"id": "incident-h482-m7",
+		"channel": "incident-h482",
+		"user": "inez",
+		"ts": "2024-03-01T14:12:00Z",
+		"text": "I've kept 16:10 open for one focused question on the attestation condition, if it comes to that. A-73 stays valid through Mar 5 18:00 either way."
+	},
+	{
+		"id": "finance-ops-m5",
+		"channel": "finance-ops",
+		"user": "niko",
+		"ts": "2024-03-01T14:15:00Z",
+		"text": "Deciding now. If the request lands after 15:40, can you find me the next available slot?"
+	},
+	{
+		"id": "incident-h482-m8",
+		"channel": "incident-h482",
+		"user": "niko",
+		"ts": "2024-03-01T14:20:00Z",
+		"text": "Mara wants a named owner and a concrete update before 17:00 UTC for her client briefing; I've committed to 16:30. She also asks whether the hold covers renewal and whether accepting an adjustment stops her asking for incident information later."
+	},
+	{
+		"id": "incident-h482-m9",
+		"channel": "incident-h482",
+		"user": "tomas",
+		"ts": "2024-03-01T14:30:00Z",
+		"text": "I can make the Linden replacement at 15:30 if the deployment id is confirmed before then."
+	},
+	{
+		"id": "support-escalations-m3",
+		"channel": "support-escalations",
+		"user": "niko",
+		"ts": "2024-03-01T14:40:00Z",
+		"text": "H-482 handoff draft: I own the Aster update through 18:00 UTC today. Daria can collect the attestation and ledger links. Sam can process a properly attached request in the 16:00 window, Inez is free at 16:10, Tomas can do Linden at 15:30, Priya can review wording before 16:30. Rhea takes over Saturday 09:00. Still placeholders: posting reference, Linden verification time, next collection-state check. The favicon ticket on the same account is unrelated and can wait for normal triage."
+	},
+	{
+		"id": "rhea-m1",
+		"channel": "dm-rhea",
+		"user": "rhea",
+		"ts": "2024-03-01T14:45:00Z",
+		"text": "Hi Niko, I pick up H-482 Saturday 09:00 UTC. Please leave me the collection state and its expiry, any refund reference, where the Linden change stands, the next thing we've promised Mara, and whether renewal is still unchanged. 'Billing handled' won't tell me if it's approved or posted. If you take the clarification route, write down the exact open question and who decides it, so I don't restart the investigation."
+	}
+]

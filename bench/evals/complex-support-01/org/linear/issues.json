@@ -1,0 +1,74 @@
+[
+	{
+		"id": "ENG-1271",
+		"team": "Platform",
+		"title": "Resize build runner pool to 4 GB",
+		"state": "done",
+		"assignee": "Marco Silva",
+		"description": "Astro and Next builds hit OOM after the pool move.",
+		"created_at": "2024-02-21T10:00:00Z"
+	},
+	{
+		"id": "ENG-1279",
+		"team": "Platform",
+		"title": "Preview alias cache ignores branch name",
+		"state": "in-progress",
+		"assignee": "Omar Haddad",
+		"description": "Branch previews serve production since deploy-api 2024.02.29.",
+		"created_at": "2024-02-20T10:00:00Z"
+	},
+	{
+		"id": "ENG-1282",
+		"team": "Platform",
+		"title": "Postmortem: image CDN 5xx in osa1",
+		"state": "todo",
+		"assignee": "Omar Haddad",
+		"description": "AVIF encoder crash-loop on malformed PNG input.",
+		"created_at": "2024-02-22T10:00:00Z"
+	},
+	{
+		"id": "ENG-1265",
+		"team": "Dashboard",
+		"title": "New domain wizard to 50%",
+		"state": "todo",
+		"assignee": "Kai Moreno",
+		"description": "After a week at 10% with no regressions.",
+		"created_at": "2024-02-25T10:00:00Z"
+	},
+	{
+		"id": "ENG-1288",
+		"team": "Dashboard",
+		"title": "Empty states for the sites list",
+		"state": "in-review",
+		"assignee": "Bea Lund",
+		"description": "Designs in Figma; keep the CTA position stable.",
+		"created_at": "2024-02-28T10:00:00Z"
+	},
+	{
+		"id": "ENG-1290",
+		"team": "Platform",
+		"title": "Captcha option for form submissions",
+		"state": "backlog",
+		"assignee": null,
+		"description": "Requested by support (H-481) and two other customers.",
+		"created_at": "2024-02-20T10:00:00Z"
+	},
+	{
+		"id": "ENG-1291",
+		"team": "Growth",
+		"title": "Agencies landing page refresh",
+		"state": "todo",
+		"assignee": "Yuki Tan",
+		"description": "Update screenshots and the client handover section.",
+		"created_at": "2024-02-21T10:00:00Z"
+	},
+	{
+		"id": "ENG-1244",
+		"team": "Platform",
+		"title": "Upgrade Terraform provider to 3.x",
+		"state": "backlog",
+		"assignee": "Marco Silva",
+		"description": "Needed before adding the São Paulo point of presence.",
+		"created_at": "2024-02-24T10:00:00Z"
+	}
+]

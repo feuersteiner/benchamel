@@ -1,0 +1,32 @@
+{
+	"name": "Slack",
+	"description": "HarborEdge's team chat: channels, direct messages and the people in them.",
+	"resources": {
+		"channels": {
+			"description": "Channels and direct-message conversations, with their purpose and members. Direct messages have is_im set."
+		},
+		"users": {
+			"description": "Everyone in the workspace, with their title and team."
+		},
+		"messages": {
+			"description": "Messages in every channel and direct message, oldest first.",
+			"post": {
+				"description": "Post a message to a channel or direct message, as Niko Reed.",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"channel": {
+							"type": "string",
+							"description": "The channel or direct message id, such as general."
+						},
+						"text": {
+							"type": "string",
+							"description": "The message text."
+						}
+					},
+					"required": ["channel", "text"]
+				}
+			}
+		}
+	}
+}

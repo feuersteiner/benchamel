@@ -1,0 +1,6 @@
+{
+	"name": "@harboredge/status",
+	"private": true,
+	"type": "module",
+	"scripts": { "render": "bun src/render.ts" }
+}

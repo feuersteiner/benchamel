@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-api
+  namespace: platform
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: deploy-api }
+  template:
+    metadata:
+      labels: { app: deploy-api }
+    spec:
+      containers:
+        - name: deploy-api
+          image: registry.harboredge.example/deploy-api:2024.02.27
+          env:
+            - { name: BUILD_CONCURRENCY, value: "3" }
+            - { name: LOG_LEVEL, value: info }
+          ports: [{ containerPort: 3000 }]
+          readinessProbe:
+            httpGet: { path: /deploys/health, port: 3000 }

@@ -1,0 +1,12 @@
+{
+	"name": "PagerDuty",
+	"description": "Engineering's paging and on-call: services and their incidents.",
+	"resources": {
+		"incidents": {
+			"description": "Pages raised for platform services, with their status and assignee."
+		},
+		"services": {
+			"description": "Paged services, with their escalation policy and who is on call."
+		}
+	}
+}

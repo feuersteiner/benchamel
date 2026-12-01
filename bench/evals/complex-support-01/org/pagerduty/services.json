@@ -1,0 +1,26 @@
+[
+	{
+		"id": "deploy-api",
+		"name": "Deploy API",
+		"escalation_policy": "Platform",
+		"on_call": "Omar Haddad"
+	},
+	{
+		"id": "image-cdn",
+		"name": "Image CDN",
+		"escalation_policy": "Platform",
+		"on_call": "Omar Haddad"
+	},
+	{
+		"id": "dns",
+		"name": "Managed DNS",
+		"escalation_policy": "Platform",
+		"on_call": "Omar Haddad"
+	},
+	{
+		"id": "dashboard",
+		"name": "Dashboard",
+		"escalation_policy": "Product engineering",
+		"on_call": "Kai Moreno"
+	}
+]

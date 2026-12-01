@@ -1,0 +1,6 @@
+{
+	"name": "@harboredge/image-cdn",
+	"private": true,
+	"type": "module",
+	"dependencies": { "@harboredge/logger": "workspace:*" }
+}

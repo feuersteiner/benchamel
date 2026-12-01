@@ -1,0 +1,33 @@
+{
+	"name": "Linear",
+	"description": "Engineering's issue tracker: issues and projects.",
+	"resources": {
+		"issues": {
+			"description": "Issues across teams, with their state and assignee.",
+			"post": {
+				"description": "Create an issue.",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"team": {
+							"type": "string",
+							"description": "Platform, Dashboard or Growth."
+						},
+						"title": {
+							"type": "string",
+							"description": "A short title."
+						},
+						"description": {
+							"type": "string",
+							"description": "What needs doing and why."
+						}
+					},
+					"required": ["team", "title"]
+				}
+			}
+		},
+		"projects": {
+			"description": "Projects with their lead, status and target date."
+		}
+	}
+}

@@ -1,0 +1,6 @@
+{
+	"avif-output": { "rollout": 100 },
+	"searchable-deploy-logs": { "rollout": 100 },
+	"monorepo-build-cache": { "rollout": 40 },
+	"new-domain-wizard": { "rollout": 10, "accounts": ["acct_internal"] }
+}

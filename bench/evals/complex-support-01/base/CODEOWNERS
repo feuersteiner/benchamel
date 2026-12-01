@@ -1,0 +1,7 @@
+/apps/dashboard/       @harboredge/product-eng
+/apps/marketing/       @harboredge/growth
+/services/             @harboredge/platform
+/infra/                @harboredge/platform
+/packages/             @harboredge/platform
+/ops/support/          @harboredge/support-ops
+/docs/                 @harboredge/eng-leads

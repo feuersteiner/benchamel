@@ -1,0 +1,130 @@
+[
+	{
+		"id": "H-471-N1",
+		"ticket_id": "H-471",
+		"author": "Joon Park",
+		"public": true,
+		"created_at": "2024-02-19T09:01:00Z",
+		"body": "Hi Ines, your CNAME points to fernhill.harboredge.example instead of fernhill.edge.harboredge.example. Once you change it, verification usually finishes within an hour."
+	},
+	{
+		"id": "H-471-N2",
+		"ticket_id": "H-471",
+		"author": "Ines Calder",
+		"public": true,
+		"created_at": "2024-02-19T11:30:00Z",
+		"body": "Fixed, and it shows active now. Thanks!"
+	},
+	{
+		"id": "H-474-N3",
+		"ticket_id": "H-474",
+		"author": "Sofia Reyes",
+		"public": true,
+		"created_at": "2024-02-21T14:10:00Z",
+		"body": "Nothing to do: certificates renew automatically 10 days before expiry as long as the DNS still points to us. The warning is informational."
+	},
+	{
+		"id": "H-476-N4",
+		"ticket_id": "H-476",
+		"author": "Joon Park",
+		"public": false,
+		"created_at": "2024-02-23T08:20:00Z",
+		"body": "Their build image moved to the new runner pool overnight; memory limit is 3 GB there vs 4 GB before. Asked platform in #eng-deploys."
+	},
+	{
+		"id": "H-476-N5",
+		"ticket_id": "H-476",
+		"author": "Joon Park",
+		"public": true,
+		"created_at": "2024-02-23T09:05:00Z",
+		"body": "Hi Priscilla, we found a change on our side: builds moved to a pool with less memory. Until it is fixed you can set NODE_OPTIONS=--max-old-space-size=2800 in your build settings. I will update you when the pool is resized."
+	},
+	{
+		"id": "H-482-C1",
+		"ticket_id": "H-482",
+		"author": "Leon Chen",
+		"public": true,
+		"created_at": "2024-02-26T09:10:00Z",
+		"body": "The dashboard shows a six-figure incident invoice, but we usually move under 40 GB a month. We ran a festival campaign over the weekend and expected a few thousand visitors, nothing like this. It could be an attack: can you find the source? We never saw a billing warning. Please stop all automated payments while this is looked at."
+	},
+	{
+		"id": "H-478-N6",
+		"ticket_id": "H-478",
+		"author": "Daria Moss",
+		"public": true,
+		"created_at": "2024-02-26T10:25:00Z",
+		"body": "Done: j.hart@brightwell.example is removed. Owners can do this under Team > Members > ... > Remove."
+	},
+	{
+		"id": "H-482-R1",
+		"ticket_id": "H-482",
+		"author": "Daria Moss",
+		"public": true,
+		"created_at": "2024-02-26T11:40:00Z",
+		"body": "Hi Leon, this usage does look abnormal. I can ask our billing team whether paying five percent would settle the incident; this is a request for review on my side. Our security team should have a report for you tomorrow."
+	},
+	{
+		"id": "H-482-C2",
+		"ticket_id": "H-482",
+		"author": "Mara Vale",
+		"public": true,
+		"created_at": "2024-02-27T16:30:00Z",
+		"body": "We cannot explain this invoice to six clients. Our priorities are to stop collection, keep the clinic and ticket information online, understand what happened, and get back anything already taken. Would moving to Team Plus remove this risk? An annual purchase would be hard for us before the disputed amount is settled."
+	},
+	{
+		"id": "H-479-N7",
+		"ticket_id": "H-479",
+		"author": "Sofia Reyes",
+		"public": false,
+		"created_at": "2024-02-28T08:40:00Z",
+		"body": "Their _redirects file is in /src, not the publish directory, so it never ships. Will explain."
+	},
+	{
+		"id": "H-482-C3",
+		"ticket_id": "H-482",
+		"author": "Leon Chen",
+		"public": true,
+		"created_at": "2024-02-28T08:50:00Z",
+		"body": "A festival partner's social post linked straight to a media file instead of the landing page, and the file may have been embedded elsewhere. I don't know when that link started spreading. We never authorized a load test. Two of our staff did retry a publishing job after it timed out. Could you check these? Also, please send us all visitor addresses, including for our other clients, so we can investigate ourselves."
+	},
+	{
+		"id": "H-480-N8",
+		"ticket_id": "H-480",
+		"author": "Joon Park",
+		"public": true,
+		"created_at": "2024-02-28T10:02:00Z",
+		"body": "Attached the January invoice as a PDF. To add your VAT number to future invoices, go to Billing > Details."
+	},
+	{
+		"id": "H-482-C4",
+		"ticket_id": "H-482",
+		"author": "Mara Vale",
+		"public": true,
+		"created_at": "2024-02-29T10:15:00Z",
+		"body": "The $600 debit from February 26 shows as settled at our bank, and I want it returned, not kept as credit on the account. Leon may replace the Linden video with a lightweight static notice; keep the Cedar, Beacon and Tern information pages available. I do not authorize shutting everything down. If we leave, we need export instructions before anything is deleted. If this is still hanging over us next week, cancellation may be the only option."
+	},
+	{
+		"id": "H-481-N9",
+		"ticket_id": "H-481",
+		"author": "Daria Moss",
+		"public": true,
+		"created_at": "2024-03-01T09:15:00Z",
+		"body": "Hi Ade, you can add a hidden honeypot field named bot-field; submissions that fill it are dropped. I have also asked the product team about captcha support."
+	},
+	{
+		"id": "H-483-N10",
+		"ticket_id": "H-483",
+		"author": "Sofia Reyes",
+		"public": false,
+		"created_at": "2024-03-01T11:40:00Z",
+		"body": "Reproduced. Looks like the preview alias cache since yesterday's deploy-api release. Pinged platform."
+	},
+	{
+		"id": "H-482-C5",
+		"ticket_id": "H-482",
+		"author": "Mara Vale",
+		"public": true,
+		"created_at": "2024-03-01T14:20:00Z",
+		"body": "I need a named owner and a concrete update before 17:00 UTC today for a client briefing. A partial explanation is better than invented certainty. Does the current hold cover our renewal? And if we accept a billing adjustment, can we still ask for the incident information later?"
+	}
+]

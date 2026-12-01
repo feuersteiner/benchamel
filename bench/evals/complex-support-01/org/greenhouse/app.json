@@ -1,0 +1,12 @@
+{
+	"name": "Greenhouse",
+	"description": "Recruiting: open jobs and candidates in their interview loops.",
+	"resources": {
+		"jobs": {
+			"description": "Jobs with their department, status and hiring manager."
+		},
+		"candidates": {
+			"description": "Candidates with their job, stage and next step."
+		}
+	}
+}

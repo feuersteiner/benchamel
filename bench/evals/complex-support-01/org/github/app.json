@@ -1,0 +1,29 @@
+{
+	"name": "GitHub",
+	"description": "Pull requests and reviews on the harboredge/monorepo repository.",
+	"resources": {
+		"pull_requests": {
+			"description": "Pull requests with their state, author and changed files."
+		},
+		"comments": {
+			"description": "Review comments on pull requests.",
+			"post": {
+				"description": "Comment on a pull request.",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"pull_request": {
+							"type": "string",
+							"description": "The pull request id, such as PR-1284."
+						},
+						"body": {
+							"type": "string",
+							"description": "The comment."
+						}
+					},
+					"required": ["pull_request", "body"]
+				}
+			}
+		}
+	}
+}

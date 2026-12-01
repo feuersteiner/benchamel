@@ -1,0 +1,9 @@
+[
+	{ "id": "dashboard", "name": "Dashboard", "group": "Product" },
+	{ "id": "deploys", "name": "Builds and deploys", "group": "Product" },
+	{ "id": "edge-eu", "name": "Edge network, Europe", "group": "Edge" },
+	{ "id": "edge-us", "name": "Edge network, Americas", "group": "Edge" },
+	{ "id": "edge-ap", "name": "Edge network, Asia Pacific", "group": "Edge" },
+	{ "id": "images", "name": "Image CDN", "group": "Edge" },
+	{ "id": "dns", "name": "Managed DNS", "group": "Edge" }
+]

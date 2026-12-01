@@ -1,0 +1,6 @@
+{
+	"name": "@harboredge/dashboard",
+	"private": true,
+	"type": "module",
+	"dependencies": { "@harboredge/feature-flags": "workspace:*" }
+}

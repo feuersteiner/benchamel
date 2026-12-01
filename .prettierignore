@@ -10,3 +10,6 @@ bun.lockb
 **/build/
 **/dist/
 **/static/
+
+# Eval repos, kept byte for byte as the agent receives them
+bench/evals/*/base/

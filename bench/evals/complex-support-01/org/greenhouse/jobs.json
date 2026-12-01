@@ -1,0 +1,23 @@
+[
+	{
+		"id": "J-41",
+		"title": "Senior platform engineer",
+		"department": "Engineering",
+		"status": "open",
+		"hiring_manager": "Lena Brandt"
+	},
+	{
+		"id": "J-43",
+		"title": "Support engineer (EMEA)",
+		"department": "Support",
+		"status": "open",
+		"hiring_manager": "Niko Reed"
+	},
+	{
+		"id": "J-38",
+		"title": "Product designer",
+		"department": "Design",
+		"status": "closed",
+		"hiring_manager": "Lena Brandt"
+	}
+]

@@ -1,0 +1,29 @@
+{
+	"name": "Notion",
+	"description": "The company wiki: plans, policies and team pages.",
+	"resources": {
+		"pages": {
+			"description": "Wiki pages with their space, author, last edit and content."
+		},
+		"comments": {
+			"description": "Comments on wiki pages.",
+			"post": {
+				"description": "Comment on a page.",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"page_id": {
+							"type": "string",
+							"description": "The page id."
+						},
+						"body": {
+							"type": "string",
+							"description": "The comment."
+						}
+					},
+					"required": ["page_id", "body"]
+				}
+			}
+		}
+	}
+}

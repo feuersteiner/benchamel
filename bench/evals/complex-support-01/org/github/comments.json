@@ -1,0 +1,23 @@
+[
+	{
+		"id": "c1",
+		"pull_request": "PR-1284",
+		"author": "omar",
+		"created_at": "2024-02-29T09:10:00Z",
+		"body": "Can we add the PNG from the incident as a test fixture?"
+	},
+	{
+		"id": "c2",
+		"pull_request": "PR-1287",
+		"author": "lena",
+		"created_at": "2024-03-01T12:45:00Z",
+		"body": "LGTM once the regression test covers two branches of the same site."
+	},
+	{
+		"id": "c3",
+		"pull_request": "PR-1290",
+		"author": "omar",
+		"created_at": "2024-02-28T16:20:00Z",
+		"body": "Should this wait for the provider upgrade (ENG-1244)?"
+	}
+]

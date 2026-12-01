@@ -1,0 +1,135 @@
+[
+	{
+		"id": "incident-h482",
+		"name": "incident-h482",
+		"is_private": true,
+		"is_im": false,
+		"purpose": "Coordination for Aster's H-482 dispute across support, finance, engineering, security and legal",
+		"members": ["niko", "daria", "rhea", "inez", "sam", "tomas", "priya", "elise"]
+	},
+	{
+		"id": "support-escalations",
+		"name": "support-escalations",
+		"is_private": false,
+		"is_im": false,
+		"purpose": "Escalated customer cases and duty handoffs",
+		"members": ["niko", "daria", "rhea"]
+	},
+	{
+		"id": "finance-ops",
+		"name": "finance-ops",
+		"is_private": false,
+		"is_im": false,
+		"purpose": "Finance Operations queue: approvals, postings, refunds and collection holds",
+		"members": ["inez", "sam", "niko", "rhea"]
+	},
+	{
+		"id": "sales-accounts",
+		"name": "sales-accounts",
+		"is_private": false,
+		"is_im": false,
+		"purpose": "Account deals, quotes and renewals",
+		"members": ["felix", "ada", "jules", "niko"]
+	},
+	{
+		"id": "dm-rhea",
+		"name": "Rhea",
+		"is_private": true,
+		"is_im": true,
+		"purpose": "Direct messages between Niko and Rhea",
+		"members": ["niko", "rhea"]
+	},
+	{
+		"id": "dm-priya",
+		"name": "Priya Sen",
+		"is_private": true,
+		"is_im": true,
+		"purpose": "Direct messages between Niko and Priya",
+		"members": ["niko", "priya"]
+	},
+	{
+		"id": "dm-omar",
+		"name": "Omar Haddad",
+		"is_private": true,
+		"is_im": true,
+		"purpose": "Direct messages between Niko and Omar",
+		"members": ["niko", "omar"]
+	},
+	{
+		"id": "general",
+		"name": "general",
+		"is_private": false,
+		"is_im": false,
+		"purpose": "Company-wide announcements",
+		"members": [
+			"niko",
+			"daria",
+			"rhea",
+			"inez",
+			"sam",
+			"tomas",
+			"priya",
+			"elise",
+			"felix",
+			"ada",
+			"jules",
+			"omar",
+			"lena",
+			"kai",
+			"bea",
+			"marco",
+			"yuki",
+			"hana",
+			"joon",
+			"sofia"
+		]
+	},
+	{
+		"id": "random",
+		"name": "random",
+		"is_private": false,
+		"is_im": false,
+		"purpose": "Anything that is not work",
+		"members": ["niko", "daria", "omar", "lena", "kai", "bea", "marco", "yuki", "joon", "sofia"]
+	},
+	{
+		"id": "support-team",
+		"name": "support-team",
+		"is_private": false,
+		"is_im": false,
+		"purpose": "Day-to-day support queue, shifts and macros",
+		"members": ["niko", "daria", "rhea", "joon", "sofia"]
+	},
+	{
+		"id": "eng-deploys",
+		"name": "eng-deploys",
+		"is_private": false,
+		"is_im": false,
+		"purpose": "Release announcements and deploy questions",
+		"members": ["omar", "lena", "kai", "marco", "joon", "sofia"]
+	},
+	{
+		"id": "inc-20240229-image-cdn-apac",
+		"name": "inc-20240229-image-cdn-apac",
+		"is_private": false,
+		"is_im": false,
+		"purpose": "Incident: elevated image CDN errors in Asia Pacific",
+		"members": ["marco", "omar", "lena"]
+	},
+	{
+		"id": "design",
+		"name": "design",
+		"is_private": false,
+		"is_im": false,
+		"purpose": "Design reviews and the design system",
+		"members": ["bea", "kai", "yuki", "lena"]
+	},
+	{
+		"id": "hiring",
+		"name": "hiring",
+		"is_private": true,
+		"is_im": false,
+		"purpose": "Open roles and interview loops",
+		"members": ["hana", "lena", "omar", "jules"]
+	}
+]

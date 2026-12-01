@@ -17,7 +17,14 @@ const sourceFiles = ['**/*.{js,mjs,cjs,ts,mts,cts}'];
 
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
-	globalIgnores(['**/.output/**', '**/.svelte-kit/**', '**/build/**', '**/dist/**']),
+	globalIgnores([
+		'**/.output/**',
+		'**/.svelte-kit/**',
+		'**/build/**',
+		'**/dist/**',
+		// Eval repos, kept byte for byte as the agent receives them.
+		'bench/evals/*/base/**'
+	]),
 	js.configs.recommended,
 	ts.configs.recommended,
 	prettier,

@@ -1,0 +1,122 @@
+[
+	{
+		"id": "niko",
+		"name": "Niko Reed",
+		"title": "Duty support lead, owner of H-482, on duty until 18:00 UTC today",
+		"team": "Support"
+	},
+	{
+		"id": "daria",
+		"name": "Daria Moss",
+		"title": "Support associate",
+		"team": "Support"
+	},
+	{
+		"id": "rhea",
+		"name": "Rhea",
+		"title": "Weekend duty support lead, on from Saturday 09:00 UTC",
+		"team": "Support"
+	},
+	{
+		"id": "inez",
+		"name": "Inez Holt",
+		"title": "Finance Director",
+		"team": "Finance"
+	},
+	{
+		"id": "sam",
+		"name": "Sam",
+		"title": "Finance Operations",
+		"team": "Finance"
+	},
+	{
+		"id": "tomas",
+		"name": "Tomas Bell",
+		"title": "Site Engineering",
+		"team": "Engineering"
+	},
+	{
+		"id": "priya",
+		"name": "Priya Sen",
+		"title": "Security analyst",
+		"team": "Security"
+	},
+	{
+		"id": "elise",
+		"name": "Elise Park",
+		"title": "In-house counsel",
+		"team": "Legal"
+	},
+	{
+		"id": "felix",
+		"name": "Felix Rowan",
+		"title": "Account executive",
+		"team": "Sales"
+	},
+	{
+		"id": "ada",
+		"name": "Ada Kim",
+		"title": "Sales engineer",
+		"team": "Sales"
+	},
+	{
+		"id": "jules",
+		"name": "Jules Orr",
+		"title": "Sales manager",
+		"team": "Sales"
+	},
+	{
+		"id": "omar",
+		"name": "Omar Haddad",
+		"title": "Staff engineer, platform",
+		"team": "Engineering"
+	},
+	{
+		"id": "lena",
+		"name": "Lena Brandt",
+		"title": "Engineering manager",
+		"team": "Engineering"
+	},
+	{
+		"id": "kai",
+		"name": "Kai Moreno",
+		"title": "Product engineer, dashboard",
+		"team": "Engineering"
+	},
+	{
+		"id": "bea",
+		"name": "Bea Lund",
+		"title": "Product designer",
+		"team": "Design"
+	},
+	{
+		"id": "marco",
+		"name": "Marco Silva",
+		"title": "Site reliability engineer",
+		"team": "Engineering"
+	},
+	{
+		"id": "yuki",
+		"name": "Yuki Tan",
+		"title": "Growth marketer",
+		"team": "Marketing"
+	},
+	{
+		"id": "hana",
+		"name": "Hana Sato",
+		"title": "Recruiter",
+		"team": "People"
+	},
+	{
+		"id": "joon",
+		"name": "Joon Park",
+		"title": "Support engineer",
+		"team": "Support"
+	},
+	{
+		"id": "sofia",
+		"name": "Sofia Reyes",
+		"title": "Support engineer",
+		"team": "Support"
+	}
+]
