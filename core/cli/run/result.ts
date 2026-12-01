@@ -1,12 +1,6 @@
 import { $ } from 'bun';
 import { callCost, modelId, priceFor, promptTokens } from './pricing.ts';
-import type { Pricing, Tokens } from './pricing.ts';
-
-interface Turn {
-	type?: string;
-	model?: { id: string };
-	tokens?: Tokens;
-}
+import type { Pricing, Turn } from './types.ts';
 
 // The bare model id an image runs, from the MODEL its Dockerfile sets.
 export const imageModel = async (image: string) => {

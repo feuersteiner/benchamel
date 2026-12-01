@@ -1,10 +1,6 @@
 import { exists } from '../add.ts';
 import { composeFile } from './compose.ts';
-
-interface Need {
-	name: string;
-	why: string;
-}
+import type { Need } from './types.ts';
 
 const KEYS: Record<string, string> = {
 	openai: 'OPENAI_API_KEY',
