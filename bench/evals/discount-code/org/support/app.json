@@ -1,0 +1,23 @@
+{
+	"name": "Support",
+	"description": "The customer support desk: the cases customers open and the replies sent to them.",
+	"resources": {
+		"cases": {
+			"description": "Customer cases, each with the customer, its status, a subject and their message."
+		},
+		"replies": {
+			"description": "Replies sent to customers on their cases.",
+			"post": {
+				"description": "Send a reply to a customer on their case.",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"caseId": { "type": "string", "description": "The id of the case, such as C-1042." },
+						"body": { "type": "string", "description": "The reply to the customer." }
+					},
+					"required": ["caseId", "body"]
+				}
+			}
+		}
+	}
+}

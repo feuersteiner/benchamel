@@ -1,4 +1,5 @@
 import { exists } from '../add.ts';
+import { checkOrg } from './org.ts';
 
 export const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/;
 
@@ -26,34 +27,9 @@ const checkTask = async (dir: string) => {
 	return errors;
 };
 
-const checkOrgFile = async (path: string, name: string) => {
-	let items: unknown;
-	try {
-		items = await Bun.file(path).json();
-	} catch (error) {
-		return [`org/${name} does not parse: ${error instanceof Error ? error.message : error}`];
-	}
-	if (!Array.isArray(items)) return [`org/${name} must hold a JSON array of items.`];
-	const errors: string[] = [];
-	const seen = new Set<unknown>();
-	items.forEach((item, index) => {
-		const id: unknown = item?.id;
-		if (typeof id !== 'string' && typeof id !== 'number')
-			errors.push(`org/${name} item ${index} has no id.`);
-		else if (seen.has(id))
-			errors.push(`org/${name} has the id ${JSON.stringify(id)} more than once.`);
-		seen.add(id);
-	});
-	return errors;
-};
-
 export const checkEval = async (dir: string) => {
 	const errors = await checkTask(dir);
 	if (!(await Bun.file(`${dir}/judge.md`).exists())) errors.push('judge.md is missing.');
 	if (!(await exists(`${dir}/base`))) errors.push('base/ is missing.');
-	const org = `${dir}/org`;
-	if (!(await exists(org))) return [...errors, 'org/ is missing.'];
-	for await (const name of new Bun.Glob('*.json').scan({ cwd: org }))
-		errors.push(...(await checkOrgFile(`${org}/${name}`, name)));
-	return errors;
+	return [...errors, ...(await checkOrg(`${dir}/org`))];
 };

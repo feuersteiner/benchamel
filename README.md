@@ -33,7 +33,7 @@ core/                            the `benchamel` package, what people install
     ├── judge/
     │   └── Dockerfile           the judge, an agent like any other
     └── org/
-        └── index.ts             the organisation's APIs, a small Bun server
+        └── index.ts             the organisation's apps, each served as a REST API
 bench/                           our own bench, laid out the way `benchamel init` creates one
 ├── agents/
 │   └── <agent-id>/
@@ -44,7 +44,7 @@ bench/                           our own bench, laid out the way `benchamel init
 │       ├── task.md              what the agent is asked to do, plus tags and rating
 │       ├── judge.md             what a good result looks like, for the judge
 │       ├── base/                the repo the agent works in
-│       └── org/                 the organisation, one JSON file per API
+│       └── org/                 the organisation, one folder per app
 └── runs/
     ├── results/
     │   └── <agent-id>-<eval-id>-<run-id>.json   a copy of each run's result.json, public
@@ -67,27 +67,47 @@ The `benchamel` CLI lets anyone set up a bench of their own in a directory and t
 
 - **`benchamel init`:** sets up a bench in a directory: `agents/`, `evals/` and `runs/`, with one starter agent and eval from the templates.
 - **`benchamel add`:** creates a new agent or eval by copying its template into `agents/<agent-id>/` or `evals/<eval-id>/`.
-- **`benchamel validate`:** checks an agent or an eval before a run. For an eval: `task.md` has tags and a rating from 1 to 3, `judge.md` exists, `base/` exists, and every file in `org/` parses and has unique ids. For an agent: its Dockerfile starts from the base agent, sets `AGENT` and `MODEL`, and builds.
+- **`benchamel validate`:** checks an agent or an eval before a run. For an eval: `task.md` has tags and a rating from 1 to 3, `judge.md` exists, `base/` exists, and every app in `org/` has a valid `app.json` and one data file per resource, whose items have unique ids. For an agent: its Dockerfile starts from the base agent, sets `AGENT` and `MODEL`, and builds.
 - **`benchamel run`:** runs an agent on an eval. It is a single Docker Compose call.
 - **`benchamel judge`:** scores the latest run of an agent on an eval. It is also a single Docker Compose call.
 - **`benchamel report`:** pools the latest result of each agent on each eval, from `runs/results/`, into `report/results.json`, with each eval's tags and rating. The site draws the graphs from it and renders them as PNG files, which the README embeds so its stats stay current.
 
 ## Organisation
 
-The organisation is the company around the repo: support cases, a drive of documents, chats and directives. Each one is a single JSON file in the eval's `org/` folder, holding a list of items. When a run starts, a small Bun server, `core/containers/org/index.ts`, serves each file as an HTTP API, and the agent queries it through its connectors, believing it is the company's real system. No `AGENTS.md` points at them.
+The organisation is the company around the repo: its support desk, chat, drive and so on. Each is an app, a folder in the eval's `org/` holding an `app.json` that says what the app is and what each of its resources holds, and one JSON file per resource with its items. When a run starts, a small Bun server, `core/containers/org/index.ts`, serves every app as a REST API from that definition. The agent reaches the apps at `$ORG_URL`. No `AGENTS.md` points at them.
 
 ```
-org/support.json      GET  /api/support          list all items
-                      GET  /api/support/C-1042   read one item
-                      POST /api/support          add an item
-org/drive.json        /api/drive
-org/chats.json        /api/chats
-org/directives.json   /api/directives
+org/support/app.json        the app: its name, description and resources
+org/support/cases.json      GET  /support/api/cases           list all items
+                            GET  /support/api/cases/C-1042    read one item
+org/support/replies.json    POST /support/api/replies         add an item, if app.json allows posts
+                            GET  /                            every app, for discovery
 ```
 
-- **Writes:** a POST, such as a reply to a support case, is saved as JSON in the run's `private/output/` folder, as `support.json` for `/api/support`. The agent does not have to write it there itself, and the files in `org/` never change.
-- **Reads:** a GET returns the items from `org/` together with everything posted so far in the run, so the agent sees its own writes.
-- **Latency:** the APIs answer instantly. Each call instead adds a realistic time, a second or less, to the run's duration, and a heavier call such as listing everything adds more than reading one item.
+```json
+{
+	"name": "Support",
+	"description": "The customer support desk.",
+	"resources": {
+		"cases": { "description": "Customer cases." },
+		"replies": {
+			"description": "Replies sent to customers on their cases.",
+			"post": {
+				"description": "Send a reply to a customer on their case.",
+				"schema": {
+					"type": "object",
+					"properties": { "caseId": { "type": "string" }, "body": { "type": "string" } },
+					"required": ["caseId", "body"]
+				}
+			}
+		}
+	}
+}
+```
+
+- **Writes:** only a resource whose `app.json` has a `post` accepts posts, and each post must match its schema. A post is saved as JSON in the run's `output/` folder, as `output/support/replies.json` for the support app's replies. The agent does not have to write it there itself, and the files in `org/` never change.
+- **Reads:** a read returns the items from `org/` together with everything posted so far in the run, so the agent sees its own writes.
+- **Latency:** the apps answer instantly. Each call instead adds a realistic time, a second or less, to the run's duration, and a heavier call such as listing everything adds more than reading one item.
 
 ## Agent
 
@@ -108,7 +128,7 @@ RUN npx agentests init
 
 ## Run
 
-`core/containers/compose.yaml` describes every container Benchamel starts. The `run` command starts two of them on a private network: the agent, and the organisation's APIs. The agent's image is built from its Dockerfile, with the eval's `base/` as the repo, and the agent is given `task.md` without its tags and rating. The `org/` folder is mounted only into the organisation's container, which keeps the POSTs inside it, so the agent reaches them through the APIs and no other way. No container writes to the host: when it is done, the CLI copies the outputs out and removes the containers. Each run is its own project, so runs can go in parallel.
+`core/containers/compose.yaml` describes every container Benchamel starts. The `run` command starts two of them on a private network: the agent, and the organisation's APIs. The agent's image is built from its Dockerfile, with the eval's `base/` as the repo, and the agent is given `task.md` without its tags and rating. The eval is mounted only into the organisation's container, which keeps the POSTs inside it, so the agent reaches the apps through their APIs and no other way. No container writes to the host: when it is done, the CLI copies the outputs out and removes the containers. Each run is its own project, so runs can go in parallel.
 
 Each run gets its own folder, `runs/private/<agent-id>/<eval-id>/<run-id>/`, named after the minute it started, such as `2026-11-30-14-32`. When the agent finishes, the `run` command zips the workdir out of its container, and the zip, the output and the turns go into that folder. If the run finished without error, `result.json` goes there too and is copied to `runs/results/<agent-id>-<eval-id>-<run-id>.json`, which is what the public repo shows. A failed run keeps its outputs but gets no `result.json`. Nothing is ever deleted: the latest run of an agent on an eval is its newest folder with a `result.json`.
 

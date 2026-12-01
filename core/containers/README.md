@@ -3,7 +3,7 @@
 `compose.yaml` starts every container. One run is one compose project. Host paths come from `AGENT_DIR`, `EVAL_DIR` and `RUN_DIR`.
 
 - `agent/`: the `benchamel` base image. Every agent variant and the judge build `FROM benchamel`. Compose builds it first through the build-only `base` service.
-- `org/`: the organisation's APIs, run on the stock `oven/bun` image.
+- `org/`: the organisation's apps, each served as a REST API, run on the stock `oven/bun` image.
 - `judge/`: the judge, built from the base like any agent.
 
 ## How the judge gets the agent's output
