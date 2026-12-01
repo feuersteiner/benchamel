@@ -108,6 +108,7 @@ org/support/replies.json    POST /support/api/replies         add an item, if ap
 }
 ```
 
+- **Connectors:** before the agent starts, the base agent image registers each app's MCP server with the agent's harness, so the agent sees one connector per app, such as `support`. The MCP servers follow the spec's Streamable HTTP transport, statelessly. The REST APIs stay reachable at `$ORG_URL` for skills and scripts.
 - **Writes:** only a resource whose `app.json` has a `post` accepts posts, and each post must match its schema, which is also the MCP tool's input. A post is saved as JSON in the run's `output/` folder, as `output/support/replies.json` for the support app's replies. The agent does not have to write it there itself, and the files in `org/` never change.
 - **Reads:** a read returns the items from `org/` together with everything posted so far in the run, through either face, so the agent sees its own writes.
 - **Latency:** the apps answer instantly. Each call instead adds a realistic time, a second or less, to the run's duration, the same through REST or MCP, and a heavier call such as listing everything adds more than reading one item.
