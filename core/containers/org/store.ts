@@ -54,6 +54,7 @@ export const index = () => ({
 		name: app.name,
 		description: app.description,
 		api: `/${id}/api`,
+		mcp: `/${id}/mcp`,
 		resources: Object.entries(app.resources).map(([name, resource]) => ({
 			name,
 			description: resource.description,

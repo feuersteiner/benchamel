@@ -33,7 +33,7 @@ core/                            the `benchamel` package, what people install
     ├── judge/
     │   └── Dockerfile           the judge, an agent like any other
     └── org/
-        └── index.ts             the organisation's apps, each served as a REST API
+        └── index.ts             the organisation's apps, each served as a REST API and an MCP server
 bench/                           our own bench, laid out the way `benchamel init` creates one
 ├── agents/
 │   └── <agent-id>/
@@ -74,13 +74,16 @@ The `benchamel` CLI lets anyone set up a bench of their own in a directory and t
 
 ## Organisation
 
-The organisation is the company around the repo: its support desk, chat, drive and so on. Each is an app, a folder in the eval's `org/` holding an `app.json` that says what the app is and what each of its resources holds, and one JSON file per resource with its items. When a run starts, a small Bun server, `core/containers/org/index.ts`, serves every app as a REST API from that definition. The agent reaches the apps at `$ORG_URL`. No `AGENTS.md` points at them.
+The organisation is the company around the repo: its support desk, chat, drive and so on. Each is an app, a folder in the eval's `org/` holding an `app.json` that says what the app is and what each of its resources holds, and one JSON file per resource with its items. When a run starts, a small Bun server, `core/containers/org/index.ts`, serves every app two ways from that one definition: as a REST API and as an MCP server. The agent reaches the apps through its connectors, believing they are the company's real systems. No `AGENTS.md` points at them.
 
 ```
 org/support/app.json        the app: its name, description and resources
 org/support/cases.json      GET  /support/api/cases           list all items
                             GET  /support/api/cases/C-1042    read one item
 org/support/replies.json    POST /support/api/replies         add an item, if app.json allows posts
+                            POST /support/mcp                 the same, as MCP tools: cases_list,
+                                                              cases_get, replies_list, replies_get
+                                                              and replies_post
                             GET  /                            every app, for discovery
 ```
 
@@ -105,9 +108,9 @@ org/support/replies.json    POST /support/api/replies         add an item, if ap
 }
 ```
 
-- **Writes:** only a resource whose `app.json` has a `post` accepts posts, and each post must match its schema. A post is saved as JSON in the run's `output/` folder, as `output/support/replies.json` for the support app's replies. The agent does not have to write it there itself, and the files in `org/` never change.
-- **Reads:** a read returns the items from `org/` together with everything posted so far in the run, so the agent sees its own writes.
-- **Latency:** the apps answer instantly. Each call instead adds a realistic time, a second or less, to the run's duration, and a heavier call such as listing everything adds more than reading one item.
+- **Writes:** only a resource whose `app.json` has a `post` accepts posts, and each post must match its schema, which is also the MCP tool's input. A post is saved as JSON in the run's `output/` folder, as `output/support/replies.json` for the support app's replies. The agent does not have to write it there itself, and the files in `org/` never change.
+- **Reads:** a read returns the items from `org/` together with everything posted so far in the run, through either face, so the agent sees its own writes.
+- **Latency:** the apps answer instantly. Each call instead adds a realistic time, a second or less, to the run's duration, the same through REST or MCP, and a heavier call such as listing everything adds more than reading one item.
 
 ## Agent
 
