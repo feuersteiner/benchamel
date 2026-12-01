@@ -1,0 +1,16 @@
+decision:
+  api: jev
+  url: https://api.typesafe.ai/v1
+  model: jev-latest
+  apiKeyEnv: TYPESAFE_AI_API_KEY
+
+reasoning:
+  api: openai
+  url: https://api.openai.com/v1
+  model: gpt-6-sol
+  apiKeyEnv: OPENAI_API_KEY
+
+select:
+  threshold: 0.5
+assert:
+  threshold: 0.5
