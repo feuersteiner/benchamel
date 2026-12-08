@@ -147,3 +147,9 @@ The judge is the third container in `compose.yaml`. A run does not start it. The
 ## Why build a new harness
 
 We started working on Benchamel, then discovered [Harbor](https://github.com/harbor-framework/harbor). It is a cool project. We kept building our own simply because we wanted a slightly different kind of bench.
+
+## License
+
+[MIT](LICENSE).
+
+Built by [@feuersteiner](https://github.com/feuersteiner) with [@mlgxiii](https://github.com/mlgxiii).
