@@ -1,7 +1,14 @@
 import { $ } from 'bun';
-import { absolute } from '../../add.ts';
+import { absolute, exists } from '../../add.ts';
 
 export const composeFile = absolute(`${import.meta.dir}/../../../containers/compose.yaml`);
+
+// An empty build context, the default for the agent's `compiled` and `skills` contexts.
+export const emptyDir = absolute(`${import.meta.dir}/../../../containers/empty`);
+
+// The eval's skills/ for the agent's `skills` context, or the empty context if it has none.
+export const skillsDir = async (evalDir: string) =>
+	(await exists(`${evalDir}/skills`)) ? `${evalDir}/skills` : emptyDir;
 
 // A fresh compose project name, so runs and judgings can go in parallel.
 export const projectName = (kind: string, agentId: string, evalId: string) =>

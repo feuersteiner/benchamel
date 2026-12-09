@@ -1,5 +1,6 @@
 # One run is one compose project. `up` starts the agent and the org APIs.
-# Host paths: AGENT_DIR is agents/<agent-id>, EVAL_DIR evals/<eval-id>.
+# Host paths: AGENT_DIR is agents/<agent-id>, EVAL_DIR evals/<eval-id>, COMPILED_DIR a compile's files/,
+# SKILLS_DIR the eval's skills/.
 # Inputs are read-only mounts or copied in. No container writes to the host: the CLI copies outputs out.
 
 x-keys: &keys
@@ -23,6 +24,11 @@ services:
       additional_contexts:
         benchamel: service:base
         agent: ${AGENT_DIR:?}
+        # The files an agent's compile.md produced, for `COPY --from=compiled . ${COMPILED}`.
+        # Empty unless `run` points COMPILED_DIR at a compile.
+        compiled: ${COMPILED_DIR:-./empty}
+        # The eval's skills/, for `COPY --from=skills . <dir>`. Empty unless the eval has skills/.
+        skills: ${SKILLS_DIR:-./empty}
     environment:
       <<: *keys
       ORG_URL: http://org:8080

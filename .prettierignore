@@ -16,3 +16,6 @@ bench/evals/*/base/
 
 # Private run outputs, kept as the run wrote them.
 bench/runs/private/
+
+# agentests eval messages, kept as the agent would post them
+bench/agents/*/tests/*/evals/

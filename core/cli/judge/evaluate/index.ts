@@ -1,5 +1,6 @@
 // Scores a finished run against the eval's judge.yaml: recipients, then checks in order, then the
 // questions to Jev. A failed required check stops the judging, so no repo code runs after it.
+import { absolute } from '../../add.ts';
 import { decide } from './jev.ts';
 import { collect } from './posts.ts';
 import { score } from './score.ts';
@@ -8,10 +9,12 @@ import type { Answer } from './types.ts';
 
 const THRESHOLD = 0.5;
 
-// Whether a shell command exits 0 in the unzipped workdir.
-export const passes = async (command: string, workdir: string) => {
+// Whether a shell command exits 0 in the unzipped workdir. $OUTPUT is the absolute path of the
+// run's output/, where the posts are saved as <app>/<resource>.json.
+export const passes = async (command: string, workdir: string, output: string) => {
 	const proc = Bun.spawn(['sh', '-c', command], {
 		cwd: workdir,
+		env: { ...process.env, OUTPUT: absolute(output) },
 		stdout: 'ignore',
 		stderr: 'ignore'
 	});
@@ -35,7 +38,7 @@ export const evaluate = async (judge: Judge, workdir: string, output: string) =>
 	});
 
 	for (const check of judge.checks ?? []) {
-		const yes = await passes(check.run, workdir);
+		const yes = await passes(check.run, workdir, output);
 		answers.push({ rule: check.run, answer: yes, points: yes ? (check.points ?? 0) : 0 });
 		if (!yes && check.required) return done(check.run);
 	}

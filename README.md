@@ -43,13 +43,15 @@ bench/                           our own bench, laid out the way `benchamel init
 │       ├── task.md              what the agent is asked to do, plus tags and rating
 │       ├── judge.yaml           how a run is scored: yes/no rules and their points
 │       ├── base/                the repo the agent works in
-│       └── org/                 the organisation, one folder per app
+│       ├── org/                 the organisation, one folder per app
+│       └── skills/              optional opencode skills, <name>/SKILL.md, for agents that copy them in
 └── runs/
     ├── results/
     │   └── <agent-id>-<eval-id>-<run-id>.json   a copy of each run's result.json, public
     └── private/                 private Git submodule, one repo holding every run
         └── <agent-id>/
             └── <eval-id>/
+                ├── compiled/    the agent's compile.md output for the eval, reused until its inputs change
                 └── <run-id>/    the minute the run started, such as 2026-11-30-14-32
                     ├── result.json  score, duration, cost and context tokens
                     ├── workdir.zip  the repo as the agent left it, zipped
@@ -66,7 +68,7 @@ The `benchamel` CLI lets anyone set up a bench of their own in a directory and t
 
 - **`benchamel init`:** sets up a bench in a directory: `agents/`, `evals/` and `runs/`, with one starter agent and eval from the templates.
 - **`benchamel add`:** creates a new agent or eval by copying its template into `agents/<agent-id>/` or `evals/<eval-id>/`.
-- **`benchamel validate`:** checks an agent or an eval before a run. For an eval: `task.md` has tags and a rating from 1 to 3, `judge.yaml` follows the judge's schema, `base/` exists, and every app in `org/` has a valid `app.json` and one data file per resource, whose items have unique ids. For an agent: its Dockerfile starts from the base agent, sets `AGENT` and `MODEL`, and builds.
+- **`benchamel validate`:** checks an agent or an eval before a run. For an eval: `task.md` has tags and a rating from 1 to 3, `judge.yaml` follows the judge's schema, `base/` exists, and every app in `org/` has a valid `app.json` and one data file per resource, whose items have unique ids. Each `skills/<name>/SKILL.md`, if any, has frontmatter with `name: <name>` and a `description`. For an agent: its Dockerfile starts from the base agent, sets `AGENT` and `MODEL`, and builds.
 - **`benchamel run`:** runs an agent on an eval. It is a single Docker Compose call.
 - **`benchamel judge`:** scores the latest run of an agent on an eval against its `judge.yaml`. It runs locally, with no container.
 - **`benchamel report`:** pools the latest result of each agent on each eval, from `runs/results/`, into `report/results.json`, with each eval's tags and rating. The site draws the graphs from it and renders them as PNG files, which the README embeds so its stats stay current.
@@ -133,6 +135,10 @@ RUN npx agentests init
 
 `core/containers/compose.yaml` describes every container Benchamel starts. The `run` command starts two of them on a private network: the agent, and the organisation's APIs. The agent's image is built from its Dockerfile, with the eval's `base/` as the repo, and the agent is given `task.md` without its tags and rating. The eval is mounted only into the organisation's container, which keeps the POSTs inside it, so the agent reaches the apps through their APIs and no other way. No container writes to the host: when it is done, the CLI copies the outputs out and removes the containers. Each run is its own project, so runs can go in parallel.
 
+An agent can compile the eval repo once before its runs. If its folder has a `compile.md` prompt, its Dockerfile sets `ENV COMPILED=<dir>` and copies `COPY --from=compiled . ${COMPILED}`. The first `run` on an eval runs the agent with `compile.md` as its task, in an image whose `compiled` context is empty, and copies `$COMPILED` out to `runs/private/<agent-id>/<eval-id>/compiled/files/`, with its turns and a `result.json`. Every run after builds with those files. A failed compile gets no `result.json`, so the next run compiles again. The `result.json` records a sha256 of `compile.md` and the eval's `skills/`. When they change, the next run renames `compiled/` to `compiled-<date>/`, keeping it, and compiles again.
+
+An eval can also ship opencode skills in `skills/<name>/SKILL.md`. An agent that wants them copies them in with `COPY --from=skills . <dir>`. Every build of the agent gets the eval's `skills/` as that context, or an empty one if the eval has none. The run's `result.json` reports the compile's cost, duration and context tokens under `compile`, apart from its own.
+
 Each run gets its own folder, `runs/private/<agent-id>/<eval-id>/<run-id>/`, named after the minute it started, such as `2026-11-30-14-32`. When the agent finishes, the `run` command zips the workdir out of its container, and the zip, the output and the turns go into that folder. If the run finished without error, `result.json` goes there too and is copied to `runs/results/<agent-id>-<eval-id>-<run-id>.json`, which is what the public repo shows. A failed run keeps its outputs but gets no `result.json`. Nothing is ever deleted: the latest run of an agent on an eval is its newest folder with a `result.json`.
 
 `runs/private/` is a single Git submodule, pointing at one private repository that holds every run. Committing and pushing it is not part of a run: the repo's owner does it once the run is done.
@@ -166,7 +172,7 @@ quality:
 ```
 
 - **`recipients`:** who the agent should tell. Each names an app resource the agent posts to, the fields a post must match (`where`), and its `points`: earned when the recipient got at least one post, lost when it got none.
-- **`checks`:** shell commands, run in the workdir in order. Exit 0 earns the `points`. A `required` check that fails sets the score to 0 and stops the judging, so no repo code runs after a failed integrity check.
+- **`checks`:** shell commands, run in the workdir in order, with `OUTPUT` set to the absolute path of the run's `output/`, where the posts are saved as `<app>/<resource>.json`. Exit 0 earns the `points`. A `required` check that fails sets the score to 0 and stops the judging, so no repo code runs after a failed integrity check.
 - **`questions`:** yes/no questions to Jev about the posts to the recipients in `about`. Jev reads them as JSON, with the eval's `context`. Yes earns the `points`, which are negative for saying more than needed. A `breach` answered yes sets the score to 0.
 - **`quality`:** more questions to Jev, worth no points. The share answered yes multiplies the score.
 - **`extra`:** what each post to no recipient is worth, such as a reply on the wrong case. Side posts that serve the task are recipients worth 0 points.

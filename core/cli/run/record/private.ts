@@ -35,12 +35,12 @@ export const claimRunFolder = async (dir: string) => {
 };
 
 // The latest run of an agent on an eval that finished without error: its newest folder with a
-// result.json.
+// result.json. Run ids start with the year, which keeps out compiled/ and the stale compiled-<date>/.
 export const latestRun = async (bench: string, agentId: string, evalId: string) => {
 	const dir = `${privateRoot(bench)}/${agentId}/${evalId}`;
 	if (!(await exists(dir))) return undefined;
 	const ids: string[] = [];
-	for await (const path of new Bun.Glob('*/result.json').scan({ cwd: dir }))
+	for await (const path of new Bun.Glob('[0-9]*/result.json').scan({ cwd: dir }))
 		ids.push(path.split('/')[0]!);
 	return ids.sort().at(-1);
 };

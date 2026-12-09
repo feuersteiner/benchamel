@@ -1,0 +1,3 @@
+# Ignores everything, itself included, so this folder is an empty build context: the default
+# `compiled` context for agents with no compile.md, and for a compile itself.
+*

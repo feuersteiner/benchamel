@@ -28,9 +28,34 @@ const checkTask = async (dir: string) => {
 	return errors;
 };
 
+const SKILL_NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+// skills/ is optional and holds opencode skills: skills/<name>/SKILL.md, whose frontmatter has the
+// folder's name and a description of at most 1024 characters.
+const checkSkills = async (skills: string) => {
+	if (!(await exists(skills))) return [];
+	const errors: string[] = [];
+	for await (const name of new Bun.Glob('*').scan({ cwd: skills, onlyFiles: false })) {
+		const file = Bun.file(`${skills}/${name}/SKILL.md`);
+		if (!(await file.exists())) {
+			errors.push(`skills/${name} must be a folder holding a SKILL.md.`);
+			continue;
+		}
+		const match = FRONTMATTER.exec(await file.text());
+		const data = match?.[1] === undefined ? null : parseYaml(match[1]);
+		if (data?.name !== name || !SKILL_NAME.test(name) || name.length > 64)
+			errors.push(`skills/${name}/SKILL.md needs name: ${name}, a kebab-case folder name.`);
+		const { description } = data ?? {};
+		if (typeof description !== 'string' || !description.trim() || description.length > 1024)
+			errors.push(`skills/${name}/SKILL.md needs a description of 1 to 1024 characters.`);
+	}
+	return errors;
+};
+
 export const checkEval = async (dir: string) => {
 	const errors = await checkTask(dir);
 	errors.push(...(await checkJudgeFile(dir)));
 	if (!(await exists(`${dir}/base`))) errors.push('base/ is missing.');
+	errors.push(...(await checkSkills(`${dir}/skills`)));
 	return [...errors, ...(await checkOrg(`${dir}/org`))];
 };

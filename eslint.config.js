@@ -23,7 +23,9 @@ export default defineConfig(
 		'**/build/**',
 		'**/dist/**',
 		// Eval repos, kept byte for byte as the agent receives them.
-		'bench/evals/*/base/**'
+		'bench/evals/*/base/**',
+		// Private run outputs, including files a compile left behind.
+		'bench/runs/private/**'
 	]),
 	js.configs.recommended,
 	ts.configs.recommended,

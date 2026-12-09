@@ -1,5 +1,6 @@
 import { $ } from 'bun';
 import { absolute, exists, target, templates } from '../add.ts';
+import { skillsDir } from '../run/docker/compose.ts';
 
 // Builds the agent's image with compose, from the given eval's base/ as its repo.
 export const build = async (bench: string, id: string, evalId: string | undefined) => {
@@ -10,6 +11,7 @@ export const build = async (bench: string, id: string, evalId: string | undefine
 		...process.env,
 		AGENT_DIR: `${bench}/agents/${id}`,
 		EVAL_DIR: evalDir,
+		SKILLS_DIR: await skillsDir(evalDir),
 		RUN_DIR: `${bench}/runs/${id}/${evalId ?? 'validate'}`
 	};
 	console.log(`Building against ${evalDir}`);
