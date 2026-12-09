@@ -1,1 +1,0 @@
-Hi Mara, Finance has approval on file to cancel the full incident amount, but nothing is posted yet. I will send you the posting reference once Finance confirms it, and the dispute hold on the incident invoice stays in place until then. Your March 4 renewal is a separate choice, and nothing about it changes without your say.

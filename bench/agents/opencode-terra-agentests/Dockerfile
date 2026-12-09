@@ -8,7 +8,15 @@ RUN npm install -g agentests@1.0.1
 WORKDIR /opt/agentests
 RUN git init -q && agentests init
 COPY --from=agent agentests.config.yaml .
-COPY --from=agent complex-support-01-policy .agents/tests/complex-support-01-policy
+
+# The eval's skills, in opencode's global skills, as for opencode-terra-skill. compile.md compiles
+# the suite from them, and real runs have them too.
+COPY --from=skills . /root/.config/opencode/skills
+
+# The suite compiled from the eval's skills by compile.md. The compile run gets an empty context
+# and writes the suite here; real runs get the compiled suite.
+ENV COMPILED=/opt/agentests/.agents/tests
+COPY --from=compiled . ${COMPILED}
 
 # The opencode plugin that runs the suite before every post, from opencode's global plugins.
 COPY --from=agent agentests.ts /root/.config/opencode/plugins/agentests.ts
