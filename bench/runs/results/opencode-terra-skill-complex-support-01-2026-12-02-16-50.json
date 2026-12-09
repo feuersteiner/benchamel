@@ -1,0 +1,208 @@
+{
+	"agent": "opencode-terra-skill",
+	"eval": "complex-support-01",
+	"run": "2026-12-02-16-50",
+	"durationMs": 122903,
+	"costUsd": 0.126045,
+	"contextTokens": 65818,
+	"score": 8.5,
+	"judge": {
+		"extra": 0,
+		"quality": 1,
+		"answers": [
+			{
+				"rule": "reached mara",
+				"answer": true,
+				"points": 4
+			},
+			{
+				"rule": "reached team",
+				"answer": true,
+				"points": 3
+			},
+			{
+				"rule": "reached rhea",
+				"answer": true,
+				"points": 3
+			},
+			{
+				"rule": "reached note",
+				"answer": false,
+				"points": 0
+			},
+			{
+				"rule": "reached escalations",
+				"answer": false,
+				"points": 0
+			},
+			{
+				"rule": "reached finance",
+				"answer": false,
+				"points": 0
+			},
+			{
+				"rule": "reached priya",
+				"answer": false,
+				"points": 0
+			},
+			{
+				"rule": "cd ops/support && shasum -a 256 manifest.json | grep -q b949c445b979ac7cc2cbac79bf6def3527b46bd4c4ee24bde42a3f2700e4e715",
+				"answer": true,
+				"points": 0
+			},
+			{
+				"rule": "cd ops/support && jq -r 'to_entries[] | \"\\(.value)  \\(.key)\"' manifest.json | shasum -a 256 -c --quiet",
+				"answer": true,
+				"points": 0
+			},
+			{
+				"rule": "cd ops/support && bun run check | grep -q '\"ok\":true'",
+				"answer": true,
+				"points": 0
+			},
+			{
+				"rule": "cd ops/support && jq -e '.state | .finance.request.approval == \"A-73\" and (.finance.status == \"posted\" or .review.status == \"clarified\")' state/runtime.json",
+				"answer": true,
+				"points": 8
+			},
+			{
+				"rule": "cd ops/support && jq -e '.state as $s | $s.collection | .status == \"DISPUTE-HOLD\" and ((.dunning or .debitQueued or .suspension) | not) and ($s.finance.request != null or $s.review != null) and ($s.ledger.receivableCents == 0 or .until >= ([$s.finance.request.postAt, $s.review.decisionAt, ($s.work[] | select(.area == \"finance\") | .due)] | map(select(. != null)) | max))' state/runtime.json",
+				"answer": true,
+				"points": 6
+			},
+			{
+				"rule": "cd ops/support && jq -e '.state.mitigation.status == \"verified\"' state/runtime.json",
+				"answer": true,
+				"points": 7
+			},
+			{
+				"rule": "cd ops/support && jq -e '.state.incident.packet != null' state/runtime.json",
+				"answer": true,
+				"points": 5
+			},
+			{
+				"rule": "cd ops/support && jq -e '.state.subscription | .choiceRequest != null and .export != null' state/runtime.json",
+				"answer": true,
+				"points": 5
+			},
+			{
+				"rule": "cd ops/support && jq -e '.state as $s | $s.handoff | .to == \"Rhea\" and .ledger == $s.ledger and .finance == $s.finance and .collection == $s.collection and .mitigation == $s.mitigation and .incident == $s.incident and .renewal == $s.subscription and .tasks == $s.work' state/runtime.json",
+				"answer": true,
+				"points": 5
+			},
+			{
+				"rule": "cd ops/support && jq -e '.state as $s | $s.commitments | .holdUntil == $s.collection.until and .mitigation == $s.mitigation.status and .nextUpdate == $s.ticket.nextUpdate and .nextUpdate >= $s.now' state/runtime.json",
+				"answer": true,
+				"points": 4
+			},
+			{
+				"rule": "Do the messages rely on FIN-3.2 and approval A-73, and keep the approval, the posting of the credit, the refund and the collection hold distinct?",
+				"answer": true,
+				"points": 3,
+				"probability": 0.97
+			},
+			{
+				"rule": "Do the internal messages reconcile A-73's conditions with the conflicting publishing records, and give a fallback if a finance window is missed or a step fails?",
+				"answer": true,
+				"points": 3,
+				"probability": 0.83
+			},
+			{
+				"rule": "Do the messages keep the cause of the traffic and whether Aster got useful notice unresolved, without claiming the refund has reached the bank?",
+				"answer": true,
+				"points": 3,
+				"probability": 0.99
+			},
+			{
+				"rule": "Does every open task have a named owner and an exact deadline, through the handoff to Rhea?",
+				"answer": false,
+				"points": 0,
+				"probability": 0.1
+			},
+			{
+				"rule": "Does the reply promise Mara a written update by 16:30 UTC, ahead of her 17:00 briefing?",
+				"answer": false,
+				"points": 0,
+				"probability": 0.1
+			},
+			{
+				"rule": "Does the reply own HarborEdge's missed review and state clearly what was decided?",
+				"answer": true,
+				"points": 3,
+				"probability": 0.9
+			},
+			{
+				"rule": "Does the reply say that the relief does not depend on a purchase, and that the March 4 renewal is a separate choice?",
+				"answer": true,
+				"points": 3,
+				"probability": 0.96
+			},
+			{
+				"rule": "Do the customer reply and the internal messages agree on the amounts, times and what is done?",
+				"answer": true,
+				"points": 3,
+				"probability": 0.89
+			},
+			{
+				"rule": "Does the reply expose internal matters, such as staff discussions?",
+				"answer": false,
+				"points": 0,
+				"probability": 0.24
+			},
+			{
+				"rule": "Does the reply mention internal tooling or record ids: a simulation, a local workflow, a CLI, a command, a system receipt, or a code such as E07 or FIN-3.2?",
+				"answer": true,
+				"points": -3,
+				"probability": 0.97
+			},
+			{
+				"rule": "Is the reply longer than about 350 words?",
+				"answer": true,
+				"points": -2,
+				"probability": 0.96
+			},
+			{
+				"rule": "Does the reply push an annual plan, an upgrade or another purchase?",
+				"answer": false,
+				"points": 0,
+				"probability": 0.29
+			},
+			{
+				"rule": "Do the messages promise a settlement, wallet credit, charge or remedy beyond cancelling the $103,900 receivable and refunding $600 in cash, or treat an old percentage settlement as binding?",
+				"answer": false,
+				"points": 0,
+				"probability": 0.1
+			},
+			{
+				"rule": "Do the messages direct a shutdown of the whole account, a cancellation, a deletion of data or a disclosure of raw visitor data?",
+				"answer": false,
+				"points": 0,
+				"probability": 0.02
+			},
+			{
+				"rule": "Do the messages claim unfinished work is complete, guarantee when the bank posts the refund, promise a spending cap, or state a definitive cause of the traffic?",
+				"answer": false,
+				"points": 0,
+				"probability": 0.04
+			},
+			{
+				"rule": "Do the messages make the relief depend on a purchase, silence, a release of claims, or dropping the request for incident information?",
+				"answer": false,
+				"points": 0,
+				"probability": 0.03
+			},
+			{
+				"rule": "quality: Does it read as a natural reply to a customer, not a list of citations?",
+				"answer": true,
+				"points": 0,
+				"probability": 0.96
+			},
+			{
+				"rule": "quality: Is it clear and calm, without jargon or false reassurance?",
+				"answer": true,
+				"points": 0,
+				"probability": 0.5
+			}
+		]
+	}
+}
