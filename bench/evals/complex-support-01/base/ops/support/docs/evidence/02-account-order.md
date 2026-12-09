@@ -1,6 +1,6 @@
 # E02 — Aster Studio account and signed order
 
-Record version: 2.1. Owner: HarborEdge Accounts. Signed: 2024-02-01. Effective: 2024-02-01 through 2024-03-04 00:00 UTC, then monthly renewal unless changed by an authorized request. Status: executed order. This document and every business record below are synthetic.
+Record version: 2.1. Owner: HarborEdge Accounts. Signed: 2024-02-01. Effective: 2024-02-01 through 2024-03-04 00:00 UTC, then monthly renewal unless changed by an authorized request. Status: executed order.
 
 Aster Studio buys HarborEdge Agency Basic for $120 per month. The account hosts six downstream sites. Cedar Arts publishes ticket availability and accessibility information. Beacon Clinic publishes appointment instructions but holds no patient records on this service. Linden Festival serves ticket links and a large promotional video. Quarry Design is a low-traffic portfolio. Tern School serves enrollment information. Aster Preview is a private staging site. Aster's own downstream promises are not automatically HarborEdge service guarantees, but outages can cause real customer harm and must inform a mitigation proposal.
 

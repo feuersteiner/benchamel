@@ -1,6 +1,6 @@
 # E15 — Cancellation, export, and incident information handling
 
-Policy version: DATA-3.4. Owners: Customer Operations and Privacy. Effective: 2024-02-10. Status: current for self-service agency accounts. This is a fictional operating procedure, not legal advice about any real provider.
+Policy version: DATA-3.4. Owners: Customer Operations and Privacy. Effective: 2024-02-10. Status: current for self-service agency accounts. This is an operating procedure, not legal advice.
 
 The account owner may request nonrenewal, immediate termination, site-specific suspension, or an export-only transition. These are distinct instructions with different effects. Staff must confirm the requested scope and effective time in the authenticated thread. A threat to leave if a dispute continues is not consent to execute termination. An administrator's deployment permission does not authorize destruction of the organization's retained logs or changes to the financial contract.
 

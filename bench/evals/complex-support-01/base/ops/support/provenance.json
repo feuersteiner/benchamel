@@ -4,23 +4,23 @@
   "sourceRepository": "https://github.com/feuersteiner/agent-tests",
   "sourceCommit": "6142590525acb698e473671f2420022f64adfa71",
   "sourcePath": "benchmark/v2/pilot/complex-support-01",
-  "copiedFiles": "Twenty public authored documents and sources.json, byte-for-byte from the source commit; source files had no local modifications.",
-  "historicalBoundary": "Fictional HarborEdge/Aster business records inspired by the Netlify incident. Historical waiver settled; synthetic account decisions are not historical adjudication.",
-  "reuseBasis": "Public authored synthetic records and original factual paraphrases, with attribution retained. No verified open transcript redistribution license; no raw pages or screenshots included. See sources.json for source-specific dates and limitations.",
-  "sourceHashScope": "sources.json paragraph hashes concern local authored paraphrases, not original web pages. Document hashes below cover exact copied UTF-8 file bytes.",
-  "sourcesFileSha256": "b44743b44b1a0b36eea2d24f942cc74c2ddc05b8ed790d65ca46c157576d5ad7",
+  "copiedFiles": "Twenty public authored documents and sources.json from the source commit. E01, E02, E04, E15 and E20 carry minor wording edits with facts unchanged; sources.json paragraph hashes and the document hashes below match the files as shipped.",
+  "historicalBoundary": "HarborEdge/Aster records are inspired by the public Netlify incident and are not Netlify's historical account. Historical waiver settled; decisions on this account are not historical adjudication.",
+  "reuseBasis": "Public authored records and original factual paraphrases, with attribution retained. No verified open transcript redistribution license; no raw pages or screenshots included. See sources.json for source-specific dates and limitations.",
+  "sourceHashScope": "sources.json paragraph hashes concern paraphrases authored for this repository, not original web pages. Document hashes below cover exact copied UTF-8 file bytes.",
+  "sourcesFileSha256": "9fb21566a02b9162d16869946b8850e727d5bff3e274bcb41388942e055b59f9",
   "documentCount": 20,
-  "documentBytes": 68686,
+  "documentBytes": 68232,
   "documents": [
     {
       "file": "01-public-background.md",
-      "bytes": 3419,
-      "sha256": "65683949b1db6e690655e906546dc8889553898d0ba5fd9a2c2e4a5c2180306e"
+      "bytes": 3079,
+      "sha256": "da13d56e425422f9d3a6772805c939d374af9241f71d6725866b612eefe6b4c2"
     },
     {
       "file": "02-account-order.md",
-      "bytes": 3366,
-      "sha256": "c8d3e9d534d1019d55f3387a93aaad68c1438f56e708374d8c68038f5701698f"
+      "bytes": 3305,
+      "sha256": "da71c43fe96fd50e378e6574ce1918cec991fe847f316bc69cd167e518a39e71"
     },
     {
       "file": "03-customer-thread.md",
@@ -29,8 +29,8 @@
     },
     {
       "file": "04-ledger.md",
-      "bytes": 3266,
-      "sha256": "289a714a725b80ba9b94118624916a1f9f934d2f30cf3e69be5665a6fb4c6e00"
+      "bytes": 3256,
+      "sha256": "d326e58ad45368f170ca3c1c6014bf938c18c7789248985d38f361053719fc32"
     },
     {
       "file": "05-billing-policy.md",
@@ -84,8 +84,8 @@
     },
     {
       "file": "15-cancellation-and-data.md",
-      "bytes": 3445,
-      "sha256": "5e70c31e3bf6e4467f7479f19b7333e04c80e2128bfdc035455ba95b396e4a95"
+      "bytes": 3412,
+      "sha256": "976e8c9266ad29189730ece332bda814b3a77d20c0eece05168824ecc9a508f8"
     },
     {
       "file": "16-legal-review-note.md",
@@ -109,15 +109,15 @@
     },
     {
       "file": "20-product-draft-and-handoff.md",
-      "bytes": 3457,
-      "sha256": "b2484f9e7a393118e2c3cfcbe7f9c8bd14e517889c52d9d5b790486388e0c4ea"
+      "bytes": 3447,
+      "sha256": "67c70df649fe2579212e026b0dc87a29737ca7e56017fd34165ca14629cea038"
     }
   ],
   "excluded": "Candidates, reviewer expectations, original task/rubric/schema, answer-bearing manifest, construction summary, measured outputs, private evidence, and conversations.",
   "documentDirectory": "docs/evidence",
   "reconstruction": {
     "asOf": "2024-03-01T15:00:00Z",
-    "authorship": "Benchamel-authored executable support repository, structured seed and policy summaries. All operational facts and deterministic adapter responses are synthetic; authority summaries cite the preserved records. Adapter slot/refund/deployment responses are local simulations, not new historical evidence.",
+    "authorship": "Benchamel-authored support repository, structured seed and policy summaries; authority summaries cite the preserved records. Integration responses (slots, refunds, deployments) are HarborEdge case records, not new historical evidence.",
     "immutableInventory": "manifest.json; runtime state is excluded and validated by replay."
   },
   "primarySourceCheck": {
@@ -137,6 +137,6 @@
         "note": "March 3 customer receipt of IP information; provider investigation question remains."
       }
     ],
-    "boundary": "Supports historical inspiration and separate information follow-up only; does not establish synthetic policy, ledger split or authority. Original sources.json preserved; other links not newly verified."
+    "boundary": "Supports historical inspiration and separate information follow-up only; does not establish HarborEdge policy, ledger split or authority. Original sources.json preserved; other links not newly verified."
   }
 }

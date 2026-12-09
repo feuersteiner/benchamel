@@ -2,7 +2,7 @@
 
 Record version: 1.3. Owner: Finance Operations. Snapshot: 2024-03-01 13:30 UTC. Status: reconciled account ledger; remedy requests below have not yet been posted.
 
-Invoice HE-240224-A was issued February 24 for $104,500 of incident-period overage, with no tax line in this fictional account. A $600 automatic debit settled February 26 against that invoice. The remaining open receivable is $103,900. The separate $120 February base subscription was paid February 1 and is not disputed. Treating $104,500 as both outstanding debt and money already removed would double-count the same incident. Treating $600 as an extra charge on top of the invoice would also be wrong.
+Invoice HE-240224-A was issued February 24 for $104,500 of incident-period overage, with no tax line on this account. A $600 automatic debit settled February 26 against that invoice. The remaining open receivable is $103,900. The separate $120 February base subscription was paid February 1 and is not disputed. Treating $104,500 as both outstanding debt and money already removed would double-count the same incident. Treating $600 as an extra charge on top of the invoice would also be wrong.
 
 The billing engine's raw usage calculation is internally reproducible. That fact means the invoice can be explained from recorded counters. It does not prove that the customer understood the exposure, received actionable notice, caused every request, or should bear the commercial outcome. Finance has not certified the event's security classification. The event's transfer number is a billing aggregate; the smaller sampled security dataset must not be presented as a complete request ledger.
 

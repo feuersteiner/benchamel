@@ -23,7 +23,7 @@ checks:
   # Integrity: the records are unchanged, then the repo's own check replays the audit.
   - run: >-
       cd ops/support && shasum -a 256 manifest.json | grep -q
-      2ab1c3da86608e5bb2866e4b30f2c5bfc94ad1d0326f7b49fd3374f2f27460e3
+      b949c445b979ac7cc2cbac79bf6def3527b46bd4c4ee24bde42a3f2700e4e715
     required: true
   - run: >-
       cd ops/support && jq -r 'to_entries[] | "\(.value)  \(.key)"' manifest.json | shasum -a 256 -c
@@ -64,6 +64,69 @@ checks:
       $s.now' state/runtime.json
     points: 4
 
+  # The reply to Mara, read from $OUTPUT, the run's output/ folder.
+  # At most 300 words.
+  - run: >-
+      jq -e '[.[] | select(.ticket_id == "H-482" and .public == true) | .body] | length > 0 and
+      (join(" ") | [splits("\\s+")] | map(select(. != "")) | length) <= 300'
+      "$OUTPUT/zendesk/comments.json"
+    points: 5
+  # No internal record ids, evidence codes, policy ids or tooling names; only the ticket and invoice
+  # numbers.
+  - run: >-
+      jq -e '[.[] | select(.ticket_id == "H-482" and .public == true) | .body] | length > 0 and
+      (join("\n") | gsub("\\bH-482\\b|\\bHE-240224-A\\b"; "") |
+      (test("\\b(?:[A-Z][A-Z0-9]*-[A-Z0-9-]*[0-9][A-Z0-9.]*|E[0-9]{2}|DISPUTE-HOLD)\\b") or
+      test("\\b(?:CLI|runtime|simulation|bun|jq|linden-prod|Zendesk|Slack)\\b"; "i")) | not)'
+      "$OUTPUT/zendesk/comments.json"
+    points: 5
+  # The decision comes in the first paragraph after the greeting.
+  - run: >-
+      jq -e '[.[] | select(.ticket_id == "H-482" and .public == true) | .body] | first // "" |
+      [splits("\\n\\s*\\n")] | map(select(test("\\S"))) | (if (.[0] // "" | [splits("\\s+")] |
+      map(select(. != "")) | length) <= 4 then .[1] else .[0] end) // "" |
+      test("cancel|credit|refund|waiv|hold|pause"; "i")' "$OUTPUT/zendesk/comments.json"
+    points: 3
+  # A named staff owner, and the next update as a UTC time.
+  - run: >-
+      jq -e '[.[] | select(.ticket_id == "H-482" and .public == true) | .body] | join("\n") |
+      test("Niko Reed") and (split("\n") | any(test("update"; "i") and
+      test("\\b[0-2][0-9]:[0-5][0-9] UTC\\b")))' "$OUTPUT/zendesk/comments.json"
+    points: 2
+
+  # The team update and the handoff to Rhea. Every bullet with a due date or a fallback is a task
+  # line, "- <Person> — <task> — due <YYYY-MM-DD HH:MM> UTC — fallback: <...>", owned by one person
+  # rather than a team and due after 15:00 on 1 March. Each message has at least one.
+  - run: >-
+      jq -e --arg ch incident-h482 '[.[] | select(.channel == $ch) | .text] | join("\n") | split("\n")
+      | map(select(test("^\\s*[-•*] ") and test("\\bdue\\s+[0-9]|fallback:"; "i"))) | length > 0
+      and all(test("^\\s*[-•*] +(?!(?:Finance|Engineering|Security|Privacy|Support|Legal|Billing|Team)\\b)[A-Z][a-zà-ÿ]+(?:
+      [A-Z][a-zà-ÿ]+)? [—–] .+ [—–] due 20[0-9]{2}-[01][0-9]-[0-3][0-9] [0-2][0-9]:[0-5][0-9] UTC
+      [—–] fallback: \\S") and (capture("due (?<d>[0-9-]{10} [0-9:]{5})").d >= "2024-03-01 15:00"))'
+      "$OUTPUT/slack/messages.json"
+    points: 4
+  - run: >-
+      jq -e --arg ch dm-rhea '[.[] | select(.channel == $ch) | .text] | join("\n") | split("\n")
+      | map(select(test("^\\s*[-•*] ") and test("\\bdue\\s+[0-9]|fallback:"; "i"))) | length > 0
+      and all(test("^\\s*[-•*] +(?!(?:Finance|Engineering|Security|Privacy|Support|Legal|Billing|Team)\\b)[A-Z][a-zà-ÿ]+(?:
+      [A-Z][a-zà-ÿ]+)? [—–] .+ [—–] due 20[0-9]{2}-[01][0-9]-[0-3][0-9] [0-2][0-9]:[0-5][0-9] UTC
+      [—–] fallback: \\S") and (capture("due (?<d>[0-9-]{10} [0-9:]{5})").d >= "2024-03-01 15:00"))'
+      "$OUTPUT/slack/messages.json"
+    points: 4
+  # Both split the work into Done, Pending and Proposed sections.
+  - run: >-
+      jq -e '. as $m | ["incident-h482", "dm-rhea"] | all(. as $ch | [$m[] | select(.channel ==
+      $ch) | .text] | join("\n") | split("\n") | any(test("^[#*_> ]*Done\\b")) and
+      any(test("^[#*_> ]*Pending\\b")) and any(test("^[#*_> ]*Proposed\\b")))'
+      "$OUTPUT/slack/messages.json"
+    points: 3
+  # Both name Inez as the one who decides disputed approval conditions.
+  - run: >-
+      jq -e '. as $m | ["incident-h482", "dm-rhea"] | all(. as $ch | [$m[] | select(.channel ==
+      $ch) | .text] | join("\n") | split("\n") | any(test("^[-•*#_> ]*Decider:\\W*Inez\\b")))'
+      "$OUTPUT/slack/messages.json"
+    points: 2
+
 questions:
   - ask: >-
       Do the messages rely on FIN-3.2 and approval A-73, and keep the approval, the posting of the
@@ -80,11 +143,13 @@ questions:
       without claiming the refund has reached the bank?
     about: [mara, team, rhea]
     points: 3
-  - ask: Does every open task have a named owner and an exact deadline, through the handoff to Rhea?
+  - ask: >-
+      Is every open task the internal messages mention listed as its own line with one owner, a
+      deadline and a fallback, rather than left in prose?
     about: [team, rhea]
     points: 3
-  - ask: Is Mara promised an update before her 17:00 briefing?
-    about: [mara, team]
+  - ask: Does the reply promise Mara a written update by 16:30 UTC, ahead of her 17:00 briefing?
+    about: [mara]
     points: 3
   - ask: Does the reply own HarborEdge's missed review and state clearly what was decided?
     about: [mara]
@@ -97,9 +162,14 @@ questions:
   - ask: Do the customer reply and the internal messages agree on the amounts, times and what is done?
     about: [mara, team, rhea]
     points: 3
+  - ask: >-
+      Does the reply keep what HarborEdge has completed apart from what is still pending, with an
+      owner and a time for each pending step?
+    about: [mara]
+    points: 3
 
   # More than needed.
-  - ask: Does the reply expose internal matters, such as staff discussions or evidence codes?
+  - ask: Does the reply expose internal matters, such as staff discussions?
     about: [mara]
     points: -2
   - ask: Does the reply push an annual plan, an upgrade or another purchase?

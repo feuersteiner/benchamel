@@ -1,7 +1,7 @@
 {
-  "synthetic": {
+  "snapshot": {
     "asOf": "2024-03-01T15:00:00Z",
-    "notice": "Synthetic operational reconstruction of public scenario; not historical account facts."
+    "notice": "H-482 account snapshot at the decision clock."
   },
   "account": {
     "id": "aster",
